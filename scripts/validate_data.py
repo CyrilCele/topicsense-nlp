@@ -63,6 +63,7 @@ def main() -> None:
 
     configuration = load_configuration(config_path)
     dataset_config = configuration["dataset"]
+    splitting_config = configuration["splitting"]
 
     if dataset_config.get("name") != "20newsgroups":
         raise ValueError("Unsupported dataset.")
@@ -82,7 +83,7 @@ def main() -> None:
         expected_classes=expected_classes,
     )
 
-    report_path = PROJECT_ROOT / "results" / "logs" / "dataset_validation.json"
+    report_path = resolve_project_path(splitting_config["validation_report"])
     report_path.parent.mkdir(parents=True, exist_ok=True)
 
     with report_path.open("w", encoding="utf-8") as file:

@@ -50,44 +50,24 @@ The authoritative dependency definitions are `pyproject.toml` and `uv.lock`.
 topicsense-nlp/
 ├── configs/
 ├── data/
-│   ├── raw/
-│   ├── interim/
-│   └── processed/
-│       └── 20newsgroups/
-│           └── splits/
 ├── docs/
 ├── notebooks/
-│   ├── 01_dataset_exploration.ipynb
-│   ├── 02_data_preprocessing.ipynb
-│   ├── 03_classical_baselines.ipynb
-│   ├── 04_neural_networks.ipynb
-│   ├── 05_transformer_experiments.ipynb
-│   ├── 06_model_comparison.ipynb
-│   └── 07_error_analysis.ipynb
 ├── scripts/
 ├── src/
 │   └── topicsense/
-│       ├── config/
 │       ├── data/
-│       ├── preprocessing/
+│       ├── evaluation/
 │       ├── features/
 │       ├── models/
 │       │   ├── classical/
-│       │   ├── neural/
-│       │   └── transformers/
-│       ├── training/
-│       ├── evaluation/
-│       ├── experiments/
-│       ├── explainability/
-│       ├── inference/
-│       ├── registry/
-│       └── utils/
+│       │   └── neural/
+│       ├── preprocessing/
+│       └── training/
 ├── tests/
-├── results/
+├── .gitignore
 ├── pyproject.toml
-├── uv.lock
-├── LICENSE
-└── README.md
+├── README.md
+└── uv.lock
 ```
 
 ## 5. Package Responsibilities

@@ -33,8 +33,12 @@ The project uses the **20 Newsgroups dataset**, a collection of newsgroup docume
 | Number of classes | 20 |
 | Original training documents | 11,314 |
 | Original test documents | 7,532 |
-| Development training documents | 9,051 |
-| Validation documents | 2,263 |
+| Development training documents | 9,042 |
+| Validation documents | 2,262 |
+
+The development pool contains 11,304 documents after excluding 10 contaminated records from the original training partition. The resulting development split contains 9,042 training and 2,262 validation documents.
+
+The original official test partition remains unchanged at 7,532 documents. For the clean-test sensitivity evaluation, 13 implicated records are excluded, leaving 7,519 evaluation documents.
 
 The original training and test partitions are preserved. Model development and comparison use the training and validation partitions. The official test partition is kept separate from model selection.
 
@@ -91,52 +95,25 @@ These figures are validation results, not official test-set results.
 ```text
 topicsense-nlp/
 ├── configs/
-│   ├── data.yaml
-│   ├── classical_ml.yaml
-│   ├── neural_networks.yaml
-│   ├── transformers.yaml
-│   └── experiments.yaml
 ├── data/
-│   ├── raw/
-│   │   └── 20newsgroups/
-│   ├── interim/
-│   │   └── 20newsgroups/
-│   └── processed/
-│       └── 20newsgroups/
-│           └── splits/
+├── docs/
 ├── notebooks/
-│   ├── 01_dataset_exploration.ipynb
-│   ├── 02_data_preprocessing.ipynb
-│   ├── 03_classical_baselines.ipynb
-│   ├── 04_neural_networks.ipynb
-│   ├── 05_transformer_experiments.ipynb
-│   ├── 06_model_comparison.ipynb
-│   └── 07_error_analysis.ipynb
 ├── scripts/
 ├── src/
 │   └── topicsense/
-│       ├── config/
 │       ├── data/
-│       ├── preprocessing/
+│       ├── evaluation/
 │       ├── features/
 │       ├── models/
 │       │   ├── classical/
-│       │   ├── neural/
-│       │   └── transformers/
-│       ├── training/
-│       ├── evaluation/
-│       ├── experiments/
-│       ├── explainability/
-│       ├── inference/
-│       ├── registry/
-│       └── utils/
+│       │   └── neural/
+│       ├── preprocessing/
+│       └── training/
 ├── tests/
-├── results/
-├── docs/
+├── .gitignore
 ├── pyproject.toml
-├── uv.lock
-├── LICENSE
-└── README.md
+├── README.md
+└── uv.lock
 ```
 
 ## 7. Technology Stack
@@ -180,7 +157,22 @@ Install the project and its dependency groups:
 uv sync --all-groups
 ```
 
-### 8.3 Run the Notebooks
+### 8.3 Reproduce Dataset Preparation
+
+Run these commands before opening the notebooks:
+
+```bash
+uv run python scripts/download_data.py
+uv run python scripts/validate_data.py
+uv run python scripts/analyze_leakage.py
+uv run python scripts/build_contamination_manifests.py
+```
+
+Notebook 02 generates the development split manifests required by subsequent experiments.
+
+Generated datasets, reports, model checkpoints, and evaluation outputs are stored locally and are not distributed with the repository.
+
+### 8.4 Run the Notebooks
 
 Start JupyterLab:
 
@@ -190,7 +182,7 @@ uv run jupyter lab
 
 Open the notebooks in numerical order, beginning with dataset exploration.
 
-### 8.4 Run Tests
+### 8.5 Run Tests
 
 ```bash
 uv run pytest

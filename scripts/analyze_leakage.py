@@ -104,6 +104,7 @@ def main() -> None:
 
     configuration = load_configuration(config_path)
     dataset_config = configuration["dataset"]
+    splitting_config = configuration["splitting"]
 
     if dataset_config.get("name") != "20newsgroups":
         raise ValueError("Unsupported dataset.")
@@ -121,7 +122,7 @@ def main() -> None:
         random_seed=random_seed,
     )
 
-    report_path = PROJECT_ROOT / "results" / "logs" / "dataset_leakage_analysis.json"
+    report_path = resolve_project_path(splitting_config["near_duplicate_report"])
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -134,8 +135,8 @@ def main() -> None:
     print(f"\nReport saved to: {report_path}")
 
     body_report = run_body_audit(
-        input_path="data/raw/20newsgroups/20newsgroups_raw.jsonl",
-        output_path="results/logs/dataset_body_duplicate_audit.json",
+        input_path=resolve_project_path(dataset_config["output_file"]),
+        output_path=resolve_project_path(splitting_config["body_audit_report"]),
     )
 
     print("\nSecond-stage document-body audit")

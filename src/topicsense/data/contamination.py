@@ -303,7 +303,7 @@ def build_contamination_manifests(
     write_json(output_dir / "contamination_manifest.json", manifest)
 
     write_json(
-        output_dir / "clean_test_ids.json",
+        output_dir / "excluded_test_ids.json",
         {
             "description": (
                 "Test record IDs excluded from the clean-test sensitivity "

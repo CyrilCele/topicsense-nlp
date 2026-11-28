@@ -17,6 +17,7 @@ dataset:
   expected_classes: 20
   expected_documents: 18846
 splitting:
+  validation_report: results/logs/dataset_validation.json
   validation_size: 0.2
   random_seed: 42
   stratify: true
@@ -25,7 +26,7 @@ splitting:
   body_audit_report: results/logs/dataset_body_duplicate_audit.json
   near_duplicate_report: results/logs/dataset_leakage_analysis.json
   contamination_manifest: data/interim/20newsgroups/contamination_manifest.json
-  clean_test_ids: data/interim/20newsgroups/clean_test_ids.json
+  excluded_test_ids: data/interim/20newsgroups/excluded_test_ids.json
   decontaminated_train_ids: data/interim/20newsgroups/decontaminated_train_ids.json
   output_dir: "data/processed/20newsgroups/splits"
 preprocessing:

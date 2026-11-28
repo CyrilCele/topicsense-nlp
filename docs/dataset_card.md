@@ -22,8 +22,8 @@ The dataset is used to investigate text classification, document representation,
 | Number of classes | 20 |
 | Original training documents | 11,314 |
 | Original test documents | 7,532 |
-| Development training documents | 9,051 |
-| Validation documents | 2,263 |
+| Development training documents | 9,042 |
+| Validation documents | 2,262 |
 | Language | English |
 | Data modality | Text |
 | Classification type | Supervised multi-class |
@@ -98,15 +98,19 @@ The original training partition is divided into:
 
 | Partition | Documents |
 |---|---:|
-| Development training | 9,051 |
-| Validation | 2,263 |
-| Total | 11,314 |
+| Development training | 9,042 |
+| Validation | 2,262 |
+| Total | 11,304 |
 
-The official test partition contains 7,532 documents.
+Ten records are excluded from the original training partition during decontamination. The resulting development pool contains 11,304 documents. Its training and validation partitions contain 9,042 and 2,262 documents, respectively.
+
+The original official test partition contains 7,532 documents and remains unchanged.
+
+A separate clean-test sensitivity evaluation excludes 13 test records implicated by normalized body-text overlap with the official training partition. This produces a clean-test evaluation subset of 7,519 documents. The exclusion does not modify the original official test partition.
 
 The development training partition is used for model fitting. The validation partition supports model comparison and error analysis.
 
-The official test partition is kept separate from model selection.
+The official test partition is kept separate from model selection. The clean-test subset is used only for the separately reported contamination-sensitivity evaluation.
 
 ## 7. Data Quality and Integrity
 

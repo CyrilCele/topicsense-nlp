@@ -171,7 +171,7 @@ def test_builds_expected_sensitivity_manifests(
     assert summary["decontaminated_training_document_count"] == 2
 
     clean_test = json.loads(
-        (output_dir / "clean_test_ids.json").read_text(encoding="utf-8")
+        (output_dir / "excluded_test_ids.json").read_text(encoding="utf-8")
     )
     clean_train = json.loads(
         (output_dir / "decontaminated_train_ids.json").read_text(encoding="utf-8")

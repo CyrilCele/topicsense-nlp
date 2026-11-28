@@ -38,8 +38,12 @@ The original training partition is divided into:
 
 | Development partition | Documents |
 |---|---:|
-| Training | 9,051 |
-| Validation | 2,263 |
+| Training | 9,042 |
+| Validation | 2,262 |
+
+Ten contaminated records are excluded from the original training partition before development splitting. The resulting development pool contains 11,304 documents, divided into 9,042 training and 2,262 validation documents.
+
+The original official test partition remains intact at 7,532 documents. A separate clean-test sensitivity evaluation excludes 13 implicated records, leaving 7,519 documents.
 
 The official test partition is retained separately from model development and selection.
 

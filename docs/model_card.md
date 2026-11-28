@@ -85,9 +85,11 @@ The dataset partitions are:
 
 | Partition | Documents | Purpose |
 |---|---:|---|
-| Development training | 9,051 | Model fitting |
-| Validation | 2,263 | Model comparison and error analysis |
+| Development training | 9,042 | Model fitting |
+| Validation | 2,262 | Model comparison and error analysis |
 | Official test | 7,532 | Separate held-out evaluation |
+
+The development pool contains 11,304 documents after excluding 10 contaminated training records. It is divided into 9,042 training and 2,262 validation documents. The official test partition remains unchanged. The separate clean-test sensitivity evaluation uses 7,519 documents after excluding 13 implicated test records.
 
 The official test partition is kept separate from model selection.
 

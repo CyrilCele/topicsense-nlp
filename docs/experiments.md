@@ -16,9 +16,11 @@ The experiments use the 20 Newsgroups dataset.
 
 | Partition | Documents |
 |---|---:|
-| Development training | 9,051 |
-| Validation | 2,263 |
+| Development training | 9,042 |
+| Validation | 2,262 |
 | Official test | 7,532 |
+
+The development pool contains 11,304 documents after excluding 10 contaminated records from the original training partition. The clean-test sensitivity evaluation uses 7,519 documents after excluding 13 implicated records from the unchanged official test partition.
 
 The development training partition is used for fitting models.
 
