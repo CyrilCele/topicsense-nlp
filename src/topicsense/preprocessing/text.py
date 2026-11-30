@@ -4,9 +4,19 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from functools import lru_cache
+
+from nltk.stem import SnowballStemmer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
 _WORD_PATTERN = re.compile(r"\b[\w]+(?:['’][\w]+)?\b", flags=re.UNICODE)
 _HEADER_SEPARATOR = re.compile(r"\r?\n\r?\n")
+
+
+@lru_cache(maxsize=1)
+def _english_stemmer() -> SnowballStemmer:
+    """Return a cached English Snowball stemmer."""
+    return SnowballStemmer("english")
 
 
 def extract_message_body(text: str) -> str:
@@ -36,16 +46,41 @@ def preprocess_text(
     *,
     representation: str = "full_message",
     lowercase: bool = False,
+    remove_stopwords: bool = False,
+    stemming: bool = False,
 ) -> str:
-    """Prepare a full-message or body-only representation without fitting on data."""
+    """Prepare text using optional stop-word removal and English stemming."""
     if representation == "full_message":
         selected_text = text
     elif representation == "message_body":
         selected_text = extract_message_body(text)
     else:
-        raise ValueError("representation must be 'full_message' or 'message_body'")
+        raise ValueError(
+            "representation must be 'full_message' or 'message_body'"
+        )
 
-    return normalize_text(selected_text, lowercase=lowercase)
+    normalized = normalize_text(
+        selected_text,
+        lowercase=lowercase or remove_stopwords or stemming,
+    )
+
+    if not remove_stopwords and not stemming:
+        return normalized
+
+    tokens = _WORD_PATTERN.findall(normalized)
+
+    if remove_stopwords:
+        tokens = [
+            token
+            for token in tokens
+            if token.casefold() not in ENGLISH_STOP_WORDS
+        ]
+
+    if stemming:
+        stemmer = _english_stemmer()
+        tokens = [stemmer.stem(token) for token in tokens]
+
+    return " ".join(tokens)
 
 
 def tokenize_words(text: str) -> list[str]:

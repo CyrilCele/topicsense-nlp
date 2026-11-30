@@ -1,0 +1,1652 @@
+{
+  "analysis": {
+    "method": "normalized_exact_document_body_sha256",
+    "normalization": [
+      "Unicode NFKC",
+      "case folding",
+      "whitespace normalization"
+    ],
+    "original_records_modified": false,
+    "records_analyzed": 18846,
+    "duplicate_group_count": 61,
+    "duplicate_document_count": 126,
+    "cross_partition_duplicate_group_count": 11,
+    "cross_partition_duplicate_document_count": 25,
+    "conflicting_label_group_count": 11,
+    "cross_partition_conflicting_label_group_count": 2
+  },
+  "duplicate_groups": [
+    {
+      "body_hash": "07231033ad041efa458e47f974f14136f9ffdcc805408937540bb3d32e41b34a",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-02899",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "07231033ad041efa458e47f974f14136f9ffdcc805408937540bb3d32e41b34a"
+        },
+        {
+          "record_id": "20newsgroups-train-09934",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "07231033ad041efa458e47f974f14136f9ffdcc805408937540bb3d32e41b34a"
+        }
+      ]
+    },
+    {
+      "body_hash": "0b7b2cb67578456214af42eb16a3a3092d4659984ec50bd08a967fdf8b0f200a",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "rec.sport.baseball",
+        "rec.sport.hockey"
+      ],
+      "cross_partition": false,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-05530",
+          "label": "rec.sport.baseball",
+          "source_split": "test",
+          "body_hash": "0b7b2cb67578456214af42eb16a3a3092d4659984ec50bd08a967fdf8b0f200a"
+        },
+        {
+          "record_id": "20newsgroups-test-07150",
+          "label": "rec.sport.hockey",
+          "source_split": "test",
+          "body_hash": "0b7b2cb67578456214af42eb16a3a3092d4659984ec50bd08a967fdf8b0f200a"
+        }
+      ]
+    },
+    {
+      "body_hash": "0f45a5947f8127f5b63f91cfbb3c76972af1116b46fabcd0ed8f440047063307",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "talk.politics.mideast"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-01670",
+          "label": "talk.politics.mideast",
+          "source_split": "train",
+          "body_hash": "0f45a5947f8127f5b63f91cfbb3c76972af1116b46fabcd0ed8f440047063307"
+        },
+        {
+          "record_id": "20newsgroups-train-03169",
+          "label": "talk.politics.mideast",
+          "source_split": "train",
+          "body_hash": "0f45a5947f8127f5b63f91cfbb3c76972af1116b46fabcd0ed8f440047063307"
+        }
+      ]
+    },
+    {
+      "body_hash": "0fc84d222fe9de83aa4776f9e0cfca73f38ce4cd81ecd11584af7e8a2d6553fc",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.os.ms-windows.misc"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-05073",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "0fc84d222fe9de83aa4776f9e0cfca73f38ce4cd81ecd11584af7e8a2d6553fc"
+        },
+        {
+          "record_id": "20newsgroups-train-09839",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "0fc84d222fe9de83aa4776f9e0cfca73f38ce4cd81ecd11584af7e8a2d6553fc"
+        }
+      ]
+    },
+    {
+      "body_hash": "128e2fae80f0c8f92508a16086fbfbd013d20d930b970a93117609f37df8cde6",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "misc.forsale",
+        "sci.electronics"
+      ],
+      "cross_partition": false,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-00356",
+          "label": "sci.electronics",
+          "source_split": "train",
+          "body_hash": "128e2fae80f0c8f92508a16086fbfbd013d20d930b970a93117609f37df8cde6"
+        },
+        {
+          "record_id": "20newsgroups-train-08302",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "128e2fae80f0c8f92508a16086fbfbd013d20d930b970a93117609f37df8cde6"
+        }
+      ]
+    },
+    {
+      "body_hash": "129b80e56836847ed644a9b2c42b2f2abe42e997bdbe759b8c1a838c218e8fc3",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-00716",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "129b80e56836847ed644a9b2c42b2f2abe42e997bdbe759b8c1a838c218e8fc3"
+        },
+        {
+          "record_id": "20newsgroups-test-06574",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "129b80e56836847ed644a9b2c42b2f2abe42e997bdbe759b8c1a838c218e8fc3"
+        }
+      ]
+    },
+    {
+      "body_hash": "12fd5f20b5f1360ed9aa859184ec6354fab512490336595da4ed510566fe9d85",
+      "document_count": 2,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "sci.med"
+      ],
+      "cross_partition": true,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-04933",
+          "label": "sci.med",
+          "source_split": "test",
+          "body_hash": "12fd5f20b5f1360ed9aa859184ec6354fab512490336595da4ed510566fe9d85"
+        },
+        {
+          "record_id": "20newsgroups-train-03956",
+          "label": "sci.med",
+          "source_split": "train",
+          "body_hash": "12fd5f20b5f1360ed9aa859184ec6354fab512490336595da4ed510566fe9d85"
+        }
+      ]
+    },
+    {
+      "body_hash": "148d24572cfcc9e928fbaee465989a14b46663fdda532f23de95e560d11468df",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-01905",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "148d24572cfcc9e928fbaee465989a14b46663fdda532f23de95e560d11468df"
+        },
+        {
+          "record_id": "20newsgroups-train-02219",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "148d24572cfcc9e928fbaee465989a14b46663fdda532f23de95e560d11468df"
+        }
+      ]
+    },
+    {
+      "body_hash": "1617fb8de55efdac42325ffba3bbdeb04403770f1385eb51c72ee53baf683b54",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-04973",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "1617fb8de55efdac42325ffba3bbdeb04403770f1385eb51c72ee53baf683b54"
+        },
+        {
+          "record_id": "20newsgroups-train-06152",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "1617fb8de55efdac42325ffba3bbdeb04403770f1385eb51c72ee53baf683b54"
+        }
+      ]
+    },
+    {
+      "body_hash": "18ca260f6921853db2dbd311bd8a452b4ae1f61e31c5942a349a16c7a98f5e29",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "comp.sys.ibm.pc.hardware",
+        "sci.electronics"
+      ],
+      "cross_partition": false,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-03752",
+          "label": "comp.sys.ibm.pc.hardware",
+          "source_split": "test",
+          "body_hash": "18ca260f6921853db2dbd311bd8a452b4ae1f61e31c5942a349a16c7a98f5e29"
+        },
+        {
+          "record_id": "20newsgroups-test-03941",
+          "label": "sci.electronics",
+          "source_split": "test",
+          "body_hash": "18ca260f6921853db2dbd311bd8a452b4ae1f61e31c5942a349a16c7a98f5e29"
+        }
+      ]
+    },
+    {
+      "body_hash": "18ead4714b5e924517d25e6e51b9a85c5a158a595285bfb76b85b67c54de054e",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-01564",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "18ead4714b5e924517d25e6e51b9a85c5a158a595285bfb76b85b67c54de054e"
+        },
+        {
+          "record_id": "20newsgroups-test-05966",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "18ead4714b5e924517d25e6e51b9a85c5a158a595285bfb76b85b67c54de054e"
+        }
+      ]
+    },
+    {
+      "body_hash": "1b29211a6b2dd1a8557712c0a4b71b2502a04395fd5d7fd5e656e80e24314c5d",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-03762",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "1b29211a6b2dd1a8557712c0a4b71b2502a04395fd5d7fd5e656e80e24314c5d"
+        },
+        {
+          "record_id": "20newsgroups-test-06947",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "1b29211a6b2dd1a8557712c0a4b71b2502a04395fd5d7fd5e656e80e24314c5d"
+        }
+      ]
+    },
+    {
+      "body_hash": "1d446e999c2d4edc9343d6d18a2ad7bb088f5702c12f6b01757e40453a2c6539",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-06625",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "1d446e999c2d4edc9343d6d18a2ad7bb088f5702c12f6b01757e40453a2c6539"
+        },
+        {
+          "record_id": "20newsgroups-train-07280",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "1d446e999c2d4edc9343d6d18a2ad7bb088f5702c12f6b01757e40453a2c6539"
+        }
+      ]
+    },
+    {
+      "body_hash": "22ce1a3f2215fdc35626be47bbbe9f0b43abe8ddca4e1d92e3b910a5731c90c4",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.sys.mac.hardware"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-04352",
+          "label": "comp.sys.mac.hardware",
+          "source_split": "train",
+          "body_hash": "22ce1a3f2215fdc35626be47bbbe9f0b43abe8ddca4e1d92e3b910a5731c90c4"
+        },
+        {
+          "record_id": "20newsgroups-train-05524",
+          "label": "comp.sys.mac.hardware",
+          "source_split": "train",
+          "body_hash": "22ce1a3f2215fdc35626be47bbbe9f0b43abe8ddca4e1d92e3b910a5731c90c4"
+        }
+      ]
+    },
+    {
+      "body_hash": "2c40adc991a08d70741e6ade5d7efc4f9291f8f33c57eefd5b996d15e2782d6e",
+      "document_count": 2,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": true,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02673",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "2c40adc991a08d70741e6ade5d7efc4f9291f8f33c57eefd5b996d15e2782d6e"
+        },
+        {
+          "record_id": "20newsgroups-train-01748",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "2c40adc991a08d70741e6ade5d7efc4f9291f8f33c57eefd5b996d15e2782d6e"
+        }
+      ]
+    },
+    {
+      "body_hash": "2ff3d10c66c08b7eab9de3f8c00fc42623cfca9ce4977b94fde9641b9b911f5f",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.os.ms-windows.misc"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-09795",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "2ff3d10c66c08b7eab9de3f8c00fc42623cfca9ce4977b94fde9641b9b911f5f"
+        },
+        {
+          "record_id": "20newsgroups-train-10345",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "2ff3d10c66c08b7eab9de3f8c00fc42623cfca9ce4977b94fde9641b9b911f5f"
+        }
+      ]
+    },
+    {
+      "body_hash": "31106f2d4369487361ff0c927b4983610494d5e761fc04751a7280b470a3ab91",
+      "document_count": 2,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": true,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-05144",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "31106f2d4369487361ff0c927b4983610494d5e761fc04751a7280b470a3ab91"
+        },
+        {
+          "record_id": "20newsgroups-train-09042",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "31106f2d4369487361ff0c927b4983610494d5e761fc04751a7280b470a3ab91"
+        }
+      ]
+    },
+    {
+      "body_hash": "3960873252a2ab20c6b11912d0bcbfb2fdec0a295722ce36b6bdcdb8d9c80d40",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.graphics",
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-01761",
+          "label": "comp.graphics",
+          "source_split": "train",
+          "body_hash": "3960873252a2ab20c6b11912d0bcbfb2fdec0a295722ce36b6bdcdb8d9c80d40"
+        },
+        {
+          "record_id": "20newsgroups-train-08400",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "3960873252a2ab20c6b11912d0bcbfb2fdec0a295722ce36b6bdcdb8d9c80d40"
+        }
+      ]
+    },
+    {
+      "body_hash": "467a3c571e290a2422a2cf8fa0cc1496fbd8667c1dd0805d79127bfe06dcf1eb",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-00409",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "467a3c571e290a2422a2cf8fa0cc1496fbd8667c1dd0805d79127bfe06dcf1eb"
+        },
+        {
+          "record_id": "20newsgroups-train-02967",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "467a3c571e290a2422a2cf8fa0cc1496fbd8667c1dd0805d79127bfe06dcf1eb"
+        }
+      ]
+    },
+    {
+      "body_hash": "4b53706cf4ca64c4b7e62803cce5629408e266a85d7fe229a7b8006670baa5bd",
+      "document_count": 3,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "comp.os.ms-windows.misc",
+        "comp.sys.ibm.pc.hardware"
+      ],
+      "cross_partition": true,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02663",
+          "label": "comp.sys.ibm.pc.hardware",
+          "source_split": "test",
+          "body_hash": "4b53706cf4ca64c4b7e62803cce5629408e266a85d7fe229a7b8006670baa5bd"
+        },
+        {
+          "record_id": "20newsgroups-test-05731",
+          "label": "comp.sys.ibm.pc.hardware",
+          "source_split": "test",
+          "body_hash": "4b53706cf4ca64c4b7e62803cce5629408e266a85d7fe229a7b8006670baa5bd"
+        },
+        {
+          "record_id": "20newsgroups-train-01086",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "4b53706cf4ca64c4b7e62803cce5629408e266a85d7fe229a7b8006670baa5bd"
+        }
+      ]
+    },
+    {
+      "body_hash": "4cd83a7c237986d3144195284b9d78260f6fc5120d6c34363b07d6b8e616dc35",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.os.ms-windows.misc"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-00340",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "4cd83a7c237986d3144195284b9d78260f6fc5120d6c34363b07d6b8e616dc35"
+        },
+        {
+          "record_id": "20newsgroups-train-07949",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "4cd83a7c237986d3144195284b9d78260f6fc5120d6c34363b07d6b8e616dc35"
+        }
+      ]
+    },
+    {
+      "body_hash": "50c5b0af78eb82bf9316b5bcfda63b2d8272fe2e733b179cecf3d12fe3ddd480",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-08492",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "50c5b0af78eb82bf9316b5bcfda63b2d8272fe2e733b179cecf3d12fe3ddd480"
+        },
+        {
+          "record_id": "20newsgroups-train-08820",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "50c5b0af78eb82bf9316b5bcfda63b2d8272fe2e733b179cecf3d12fe3ddd480"
+        }
+      ]
+    },
+    {
+      "body_hash": "535cea30cf6814cda59b7b4e4f6b4e0ab97b7ad9f9620524d29869e294242fd4",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-00160",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "535cea30cf6814cda59b7b4e4f6b4e0ab97b7ad9f9620524d29869e294242fd4"
+        },
+        {
+          "record_id": "20newsgroups-train-07393",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "535cea30cf6814cda59b7b4e4f6b4e0ab97b7ad9f9620524d29869e294242fd4"
+        }
+      ]
+    },
+    {
+      "body_hash": "53db9b373bf9b17f9e71c9183ad2eecbad77f89323c1ef5ae123ec5a97593011",
+      "document_count": 3,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02132",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "53db9b373bf9b17f9e71c9183ad2eecbad77f89323c1ef5ae123ec5a97593011"
+        },
+        {
+          "record_id": "20newsgroups-test-05060",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "53db9b373bf9b17f9e71c9183ad2eecbad77f89323c1ef5ae123ec5a97593011"
+        },
+        {
+          "record_id": "20newsgroups-test-05188",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "53db9b373bf9b17f9e71c9183ad2eecbad77f89323c1ef5ae123ec5a97593011"
+        }
+      ]
+    },
+    {
+      "body_hash": "554349d472ca35448001ae120d1d04bb8922932d2833928d3f4a43362cd06602",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "sci.electronics"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-03936",
+          "label": "sci.electronics",
+          "source_split": "train",
+          "body_hash": "554349d472ca35448001ae120d1d04bb8922932d2833928d3f4a43362cd06602"
+        },
+        {
+          "record_id": "20newsgroups-train-04487",
+          "label": "sci.electronics",
+          "source_split": "train",
+          "body_hash": "554349d472ca35448001ae120d1d04bb8922932d2833928d3f4a43362cd06602"
+        }
+      ]
+    },
+    {
+      "body_hash": "613752495dfab4548b637e642c37cf1770b4d3accca287615f82fa872b1fdaef",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-01001",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "613752495dfab4548b637e642c37cf1770b4d3accca287615f82fa872b1fdaef"
+        },
+        {
+          "record_id": "20newsgroups-test-07314",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "613752495dfab4548b637e642c37cf1770b4d3accca287615f82fa872b1fdaef"
+        }
+      ]
+    },
+    {
+      "body_hash": "62c8491f8c4f1b5c4a50d9c6ac8fbca93866c542104ed76e30f6c22752c1280c",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-01354",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "62c8491f8c4f1b5c4a50d9c6ac8fbca93866c542104ed76e30f6c22752c1280c"
+        },
+        {
+          "record_id": "20newsgroups-train-06848",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "62c8491f8c4f1b5c4a50d9c6ac8fbca93866c542104ed76e30f6c22752c1280c"
+        }
+      ]
+    },
+    {
+      "body_hash": "68c9dfb16c892040283a6c03079c07c15007011700db1174512b4ef6713e8921",
+      "document_count": 2,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "comp.graphics"
+      ],
+      "cross_partition": true,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-03930",
+          "label": "comp.graphics",
+          "source_split": "test",
+          "body_hash": "68c9dfb16c892040283a6c03079c07c15007011700db1174512b4ef6713e8921"
+        },
+        {
+          "record_id": "20newsgroups-train-01976",
+          "label": "comp.graphics",
+          "source_split": "train",
+          "body_hash": "68c9dfb16c892040283a6c03079c07c15007011700db1174512b4ef6713e8921"
+        }
+      ]
+    },
+    {
+      "body_hash": "6f62400e688c81f53bde2905c5b10f9eaefcc0935c3c7bb601836795af1d23e2",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-04899",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "6f62400e688c81f53bde2905c5b10f9eaefcc0935c3c7bb601836795af1d23e2"
+        },
+        {
+          "record_id": "20newsgroups-train-06153",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "6f62400e688c81f53bde2905c5b10f9eaefcc0935c3c7bb601836795af1d23e2"
+        }
+      ]
+    },
+    {
+      "body_hash": "6f63be7fa6d83dd5b417ee40b6592f17a1fc155dd15b45b9b9f63153cac518d2",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "sci.space"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-00351",
+          "label": "sci.space",
+          "source_split": "train",
+          "body_hash": "6f63be7fa6d83dd5b417ee40b6592f17a1fc155dd15b45b9b9f63153cac518d2"
+        },
+        {
+          "record_id": "20newsgroups-train-07384",
+          "label": "sci.space",
+          "source_split": "train",
+          "body_hash": "6f63be7fa6d83dd5b417ee40b6592f17a1fc155dd15b45b9b9f63153cac518d2"
+        }
+      ]
+    },
+    {
+      "body_hash": "707a88c23a0282826b409c004ac7a56064a5010a4bbc709b847c42bdffea2d2e",
+      "document_count": 2,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "comp.os.ms-windows.misc"
+      ],
+      "cross_partition": true,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-03660",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "test",
+          "body_hash": "707a88c23a0282826b409c004ac7a56064a5010a4bbc709b847c42bdffea2d2e"
+        },
+        {
+          "record_id": "20newsgroups-train-09874",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "707a88c23a0282826b409c004ac7a56064a5010a4bbc709b847c42bdffea2d2e"
+        }
+      ]
+    },
+    {
+      "body_hash": "745bdbe6204e00e1735c882da5c1dd531e94ea73e4ac29336d24396fc7a9084d",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.graphics",
+        "comp.os.ms-windows.misc"
+      ],
+      "cross_partition": false,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-06416",
+          "label": "comp.graphics",
+          "source_split": "train",
+          "body_hash": "745bdbe6204e00e1735c882da5c1dd531e94ea73e4ac29336d24396fc7a9084d"
+        },
+        {
+          "record_id": "20newsgroups-train-06829",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "745bdbe6204e00e1735c882da5c1dd531e94ea73e4ac29336d24396fc7a9084d"
+        }
+      ]
+    },
+    {
+      "body_hash": "77888c88c511b88b22406c1bd5175c043c6b782a8e0b62602eba679e5a736612",
+      "document_count": 2,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": true,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-00771",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "77888c88c511b88b22406c1bd5175c043c6b782a8e0b62602eba679e5a736612"
+        },
+        {
+          "record_id": "20newsgroups-train-01943",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "77888c88c511b88b22406c1bd5175c043c6b782a8e0b62602eba679e5a736612"
+        }
+      ]
+    },
+    {
+      "body_hash": "78e9b62d126c111904d00ce3c45b6ce7f8f8136965b3f3efb3db64339ea84eef",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-00935",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "78e9b62d126c111904d00ce3c45b6ce7f8f8136965b3f3efb3db64339ea84eef"
+        },
+        {
+          "record_id": "20newsgroups-test-02627",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "78e9b62d126c111904d00ce3c45b6ce7f8f8136965b3f3efb3db64339ea84eef"
+        }
+      ]
+    },
+    {
+      "body_hash": "7e22a3bd253d69ad73e685f5444f952b2c7cd7eb291671c102c280025691a138",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "rec.motorcycles"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-02466",
+          "label": "rec.motorcycles",
+          "source_split": "train",
+          "body_hash": "7e22a3bd253d69ad73e685f5444f952b2c7cd7eb291671c102c280025691a138"
+        },
+        {
+          "record_id": "20newsgroups-train-08922",
+          "label": "rec.motorcycles",
+          "source_split": "train",
+          "body_hash": "7e22a3bd253d69ad73e685f5444f952b2c7cd7eb291671c102c280025691a138"
+        }
+      ]
+    },
+    {
+      "body_hash": "82d5f549c52aafb32074746b988e158c4789a9e1d044c0f1f8b3490550de9f8d",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02026",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "82d5f549c52aafb32074746b988e158c4789a9e1d044c0f1f8b3490550de9f8d"
+        },
+        {
+          "record_id": "20newsgroups-test-02960",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "82d5f549c52aafb32074746b988e158c4789a9e1d044c0f1f8b3490550de9f8d"
+        }
+      ]
+    },
+    {
+      "body_hash": "87790a81435ce5b575b620b6cf15aec625f02453727bf68777c27543b701748c",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-07236",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "87790a81435ce5b575b620b6cf15aec625f02453727bf68777c27543b701748c"
+        },
+        {
+          "record_id": "20newsgroups-train-10781",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "87790a81435ce5b575b620b6cf15aec625f02453727bf68777c27543b701748c"
+        }
+      ]
+    },
+    {
+      "body_hash": "898fe067f2fb349c4e67a0b4795386304f4ebcf0b9d2fe2029b0677bb30c0411",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "rec.autos"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-03145",
+          "label": "rec.autos",
+          "source_split": "train",
+          "body_hash": "898fe067f2fb349c4e67a0b4795386304f4ebcf0b9d2fe2029b0677bb30c0411"
+        },
+        {
+          "record_id": "20newsgroups-train-04049",
+          "label": "rec.autos",
+          "source_split": "train",
+          "body_hash": "898fe067f2fb349c4e67a0b4795386304f4ebcf0b9d2fe2029b0677bb30c0411"
+        }
+      ]
+    },
+    {
+      "body_hash": "8b789544aa47456340277a9f4b10f4df3ed662d2f6c793f63940a15c9ae8e1a2",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "rec.motorcycles"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-04836",
+          "label": "rec.motorcycles",
+          "source_split": "train",
+          "body_hash": "8b789544aa47456340277a9f4b10f4df3ed662d2f6c793f63940a15c9ae8e1a2"
+        },
+        {
+          "record_id": "20newsgroups-train-09924",
+          "label": "rec.motorcycles",
+          "source_split": "train",
+          "body_hash": "8b789544aa47456340277a9f4b10f4df3ed662d2f6c793f63940a15c9ae8e1a2"
+        }
+      ]
+    },
+    {
+      "body_hash": "92d359b1df7bc18478bb3d822b3d519d7892c7ba15aeef0efe14cb5f67e2c4a7",
+      "document_count": 4,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": true,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-01544",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "92d359b1df7bc18478bb3d822b3d519d7892c7ba15aeef0efe14cb5f67e2c4a7"
+        },
+        {
+          "record_id": "20newsgroups-test-02069",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "92d359b1df7bc18478bb3d822b3d519d7892c7ba15aeef0efe14cb5f67e2c4a7"
+        },
+        {
+          "record_id": "20newsgroups-test-02882",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "92d359b1df7bc18478bb3d822b3d519d7892c7ba15aeef0efe14cb5f67e2c4a7"
+        },
+        {
+          "record_id": "20newsgroups-train-08708",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "92d359b1df7bc18478bb3d822b3d519d7892c7ba15aeef0efe14cb5f67e2c4a7"
+        }
+      ]
+    },
+    {
+      "body_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "document_count": 2,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "misc.forsale",
+        "rec.motorcycles"
+      ],
+      "cross_partition": true,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02460",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+        },
+        {
+          "record_id": "20newsgroups-train-06813",
+          "label": "rec.motorcycles",
+          "source_split": "train",
+          "body_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+        }
+      ]
+    },
+    {
+      "body_hash": "a2bf0880a4af8459bb71d62749b19948f9419060c18a0d70a90cccfd6479a356",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "sci.med"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-03365",
+          "label": "sci.med",
+          "source_split": "test",
+          "body_hash": "a2bf0880a4af8459bb71d62749b19948f9419060c18a0d70a90cccfd6479a356"
+        },
+        {
+          "record_id": "20newsgroups-test-03480",
+          "label": "sci.med",
+          "source_split": "test",
+          "body_hash": "a2bf0880a4af8459bb71d62749b19948f9419060c18a0d70a90cccfd6479a356"
+        }
+      ]
+    },
+    {
+      "body_hash": "b45412fec37ebd3b4074b2b6add9336b04299865e982cc8c248cb5f038268503",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-00577",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "b45412fec37ebd3b4074b2b6add9336b04299865e982cc8c248cb5f038268503"
+        },
+        {
+          "record_id": "20newsgroups-train-05718",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "b45412fec37ebd3b4074b2b6add9336b04299865e982cc8c248cb5f038268503"
+        }
+      ]
+    },
+    {
+      "body_hash": "b67c320f41030394e904f763e16180e3163cf842c78c77e455c4b255226047d6",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02141",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "b67c320f41030394e904f763e16180e3163cf842c78c77e455c4b255226047d6"
+        },
+        {
+          "record_id": "20newsgroups-test-05855",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "b67c320f41030394e904f763e16180e3163cf842c78c77e455c4b255226047d6"
+        }
+      ]
+    },
+    {
+      "body_hash": "b6def62d323d4559e0f5fef86a99df42b36a0fb4b487aaf94d9e6776244c5730",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-04294",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "b6def62d323d4559e0f5fef86a99df42b36a0fb4b487aaf94d9e6776244c5730"
+        },
+        {
+          "record_id": "20newsgroups-train-07755",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "b6def62d323d4559e0f5fef86a99df42b36a0fb4b487aaf94d9e6776244c5730"
+        }
+      ]
+    },
+    {
+      "body_hash": "b7804e180a445f6c76ce935568d4834e5fcb2a1b43afd504e322f59a57cde5fd",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.sys.ibm.pc.hardware",
+        "sci.electronics"
+      ],
+      "cross_partition": false,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-04379",
+          "label": "sci.electronics",
+          "source_split": "train",
+          "body_hash": "b7804e180a445f6c76ce935568d4834e5fcb2a1b43afd504e322f59a57cde5fd"
+        },
+        {
+          "record_id": "20newsgroups-train-07052",
+          "label": "comp.sys.ibm.pc.hardware",
+          "source_split": "train",
+          "body_hash": "b7804e180a445f6c76ce935568d4834e5fcb2a1b43afd504e322f59a57cde5fd"
+        }
+      ]
+    },
+    {
+      "body_hash": "b7f9f0fc28bca7d50954f3ca15c4e122cea2e522742533c41e1044d05a9d53be",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.graphics",
+        "comp.os.ms-windows.misc"
+      ],
+      "cross_partition": false,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-02572",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "b7f9f0fc28bca7d50954f3ca15c4e122cea2e522742533c41e1044d05a9d53be"
+        },
+        {
+          "record_id": "20newsgroups-train-06099",
+          "label": "comp.graphics",
+          "source_split": "train",
+          "body_hash": "b7f9f0fc28bca7d50954f3ca15c4e122cea2e522742533c41e1044d05a9d53be"
+        }
+      ]
+    },
+    {
+      "body_hash": "c23c480c7bf6d2595d2bd260543985c25b9a5d5fdab9208ccb8d0d7d1a3a4419",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "talk.religion.misc"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-04175",
+          "label": "talk.religion.misc",
+          "source_split": "train",
+          "body_hash": "c23c480c7bf6d2595d2bd260543985c25b9a5d5fdab9208ccb8d0d7d1a3a4419"
+        },
+        {
+          "record_id": "20newsgroups-train-10965",
+          "label": "talk.religion.misc",
+          "source_split": "train",
+          "body_hash": "c23c480c7bf6d2595d2bd260543985c25b9a5d5fdab9208ccb8d0d7d1a3a4419"
+        }
+      ]
+    },
+    {
+      "body_hash": "c512c9bc6eb257bb41966bb7083a65df7277d159e1184d46f76b731a961f2a8d",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-05023",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "c512c9bc6eb257bb41966bb7083a65df7277d159e1184d46f76b731a961f2a8d"
+        },
+        {
+          "record_id": "20newsgroups-test-06450",
+          "label": "comp.windows.x",
+          "source_split": "test",
+          "body_hash": "c512c9bc6eb257bb41966bb7083a65df7277d159e1184d46f76b731a961f2a8d"
+        }
+      ]
+    },
+    {
+      "body_hash": "d473054f2151a7398c148d25f21ba5dfebeef143e78e770ee2af511ad33fd62d",
+      "document_count": 2,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": true,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-00375",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "d473054f2151a7398c148d25f21ba5dfebeef143e78e770ee2af511ad33fd62d"
+        },
+        {
+          "record_id": "20newsgroups-train-03947",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "d473054f2151a7398c148d25f21ba5dfebeef143e78e770ee2af511ad33fd62d"
+        }
+      ]
+    },
+    {
+      "body_hash": "d6ff7eed3406e33bee115ac19ebe21c891001db1003ba934a73d9d25ce367a37",
+      "document_count": 2,
+      "partitions": [
+        "test",
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": true,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-00523",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "d6ff7eed3406e33bee115ac19ebe21c891001db1003ba934a73d9d25ce367a37"
+        },
+        {
+          "record_id": "20newsgroups-train-01215",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "d6ff7eed3406e33bee115ac19ebe21c891001db1003ba934a73d9d25ce367a37"
+        }
+      ]
+    },
+    {
+      "body_hash": "dadbb687265afcabd6a498d0a940235324ef97bb70aa570eadcc0ee9f3dad4f3",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.os.ms-windows.misc"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-07362",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "dadbb687265afcabd6a498d0a940235324ef97bb70aa570eadcc0ee9f3dad4f3"
+        },
+        {
+          "record_id": "20newsgroups-train-10772",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "dadbb687265afcabd6a498d0a940235324ef97bb70aa570eadcc0ee9f3dad4f3"
+        }
+      ]
+    },
+    {
+      "body_hash": "e0e74e0aa674afcdb8cfd45d60d67fd052e76c8edcfc4d608f0c26c7b53fb785",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02162",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "e0e74e0aa674afcdb8cfd45d60d67fd052e76c8edcfc4d608f0c26c7b53fb785"
+        },
+        {
+          "record_id": "20newsgroups-test-04048",
+          "label": "misc.forsale",
+          "source_split": "test",
+          "body_hash": "e0e74e0aa674afcdb8cfd45d60d67fd052e76c8edcfc4d608f0c26c7b53fb785"
+        }
+      ]
+    },
+    {
+      "body_hash": "e2e15817c5b5071f4fe8b2152c3e69c5b7541aa422d1b343433494d4ad26c82c",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-02058",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "e2e15817c5b5071f4fe8b2152c3e69c5b7541aa422d1b343433494d4ad26c82c"
+        },
+        {
+          "record_id": "20newsgroups-train-10662",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "e2e15817c5b5071f4fe8b2152c3e69c5b7541aa422d1b343433494d4ad26c82c"
+        }
+      ]
+    },
+    {
+      "body_hash": "e79770c392e52a6dee4d358353a784e8b807257ff93e57b6cfb5d3ec39287ee8",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-02347",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "e79770c392e52a6dee4d358353a784e8b807257ff93e57b6cfb5d3ec39287ee8"
+        },
+        {
+          "record_id": "20newsgroups-train-10211",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "e79770c392e52a6dee4d358353a784e8b807257ff93e57b6cfb5d3ec39287ee8"
+        }
+      ]
+    },
+    {
+      "body_hash": "e88112885d7f68d0e666b1d9981771acb927ebf72db702f0ed2ca4754605aba4",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "misc.forsale",
+        "sci.electronics"
+      ],
+      "cross_partition": false,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-05890",
+          "label": "sci.electronics",
+          "source_split": "train",
+          "body_hash": "e88112885d7f68d0e666b1d9981771acb927ebf72db702f0ed2ca4754605aba4"
+        },
+        {
+          "record_id": "20newsgroups-train-06066",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "e88112885d7f68d0e666b1d9981771acb927ebf72db702f0ed2ca4754605aba4"
+        }
+      ]
+    },
+    {
+      "body_hash": "f0cd813173eec904ab1fba23cceb6e1a10b40a026daa947267beaa4addc93cb9",
+      "document_count": 2,
+      "partitions": [
+        "test"
+      ],
+      "labels": [
+        "sci.med",
+        "sci.space"
+      ],
+      "cross_partition": false,
+      "label_agreement": false,
+      "members": [
+        {
+          "record_id": "20newsgroups-test-01358",
+          "label": "sci.med",
+          "source_split": "test",
+          "body_hash": "f0cd813173eec904ab1fba23cceb6e1a10b40a026daa947267beaa4addc93cb9"
+        },
+        {
+          "record_id": "20newsgroups-test-01423",
+          "label": "sci.space",
+          "source_split": "test",
+          "body_hash": "f0cd813173eec904ab1fba23cceb6e1a10b40a026daa947267beaa4addc93cb9"
+        }
+      ]
+    },
+    {
+      "body_hash": "f0d0c33394bfc7028d5b3924814cdf3bf2f07716f8e207bb56d7939df9cc62ee",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-04156",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "f0d0c33394bfc7028d5b3924814cdf3bf2f07716f8e207bb56d7939df9cc62ee"
+        },
+        {
+          "record_id": "20newsgroups-train-09613",
+          "label": "misc.forsale",
+          "source_split": "train",
+          "body_hash": "f0d0c33394bfc7028d5b3924814cdf3bf2f07716f8e207bb56d7939df9cc62ee"
+        }
+      ]
+    },
+    {
+      "body_hash": "f407708a6a57c089b5391f5bcddf68b12c3b506b081493c056de705a35b4e593",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.os.ms-windows.misc"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-01890",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "f407708a6a57c089b5391f5bcddf68b12c3b506b081493c056de705a35b4e593"
+        },
+        {
+          "record_id": "20newsgroups-train-02647",
+          "label": "comp.os.ms-windows.misc",
+          "source_split": "train",
+          "body_hash": "f407708a6a57c089b5391f5bcddf68b12c3b506b081493c056de705a35b4e593"
+        }
+      ]
+    },
+    {
+      "body_hash": "f7777bdc71182de5a98041061644726c2bc24239566f1d38798b06d777c903a7",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-00514",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "f7777bdc71182de5a98041061644726c2bc24239566f1d38798b06d777c903a7"
+        },
+        {
+          "record_id": "20newsgroups-train-01618",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "f7777bdc71182de5a98041061644726c2bc24239566f1d38798b06d777c903a7"
+        }
+      ]
+    },
+    {
+      "body_hash": "f93445fc73b9f34cc9e917e6198cadf2ed088f56cd67c51fe864ac20b1346dcf",
+      "document_count": 2,
+      "partitions": [
+        "train"
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "cross_partition": false,
+      "label_agreement": true,
+      "members": [
+        {
+          "record_id": "20newsgroups-train-05333",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "f93445fc73b9f34cc9e917e6198cadf2ed088f56cd67c51fe864ac20b1346dcf"
+        },
+        {
+          "record_id": "20newsgroups-train-05818",
+          "label": "comp.windows.x",
+          "source_split": "train",
+          "body_hash": "f93445fc73b9f34cc9e917e6198cadf2ed088f56cd67c51fe864ac20b1346dcf"
+        }
+      ]
+    }
+  ]
+}

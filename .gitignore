@@ -42,20 +42,9 @@ wandb/
 # Download caches
 data/external/20newsgroups_cache/
 
-# Raw, interim and processed datasets
-data/raw/
-data/interim/
-data/processed/
-
 # Generated model artifacts
 models/checkpoints/
 models/registry/
-
-# Generated experiment outputs
-results/metrics/
-results/figures/
-results/tables/
-results/logs/
 
 # Operating system files
 .DS_Store

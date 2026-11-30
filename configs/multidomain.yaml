@@ -1,0 +1,47 @@
+project:
+  random_seed: 42
+
+output:
+  root: data/raw/multidomain
+
+datasets:
+  news:
+    repository: fancyzhx/ag_news
+    domain: news
+    text_field: text
+    label_field: label
+    source_splits:
+      train: train
+      test: test
+    validation_fraction: 0.20
+    stratify_field: label
+    license_status: "Verify original AG News terms before redistribution."
+
+  academic:
+    repository: Tiansve/arxiv-cs-subfield
+    domain: academic_papers
+    text_field: text
+    label_field: label
+    source_splits:
+      train: train
+      validation: validation
+      test: test
+    license_status: >-
+      Hugging Face metadata reports CC-BY-4.0; dataset card also describes
+      non-commercial research-use conditions. Review source terms before
+      redistribution.
+
+  social_media:
+    repository: cardiffnlp/tweet_topic_single
+    domain: social_media
+    text_field: text
+    label_field: label_name
+    id_field: id
+    source_splits:
+      train: train_2020
+      validation: validation_2020
+      test: test_2021
+    split_policy: temporal_shift
+    license_status: >-
+      Hugging Face metadata reports 'other'; exact redistribution terms
+      require verification.

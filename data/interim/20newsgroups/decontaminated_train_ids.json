@@ -1,0 +1,15 @@
+{
+  "description": "Training record IDs excluded from the decontaminated-training sensitivity experiment because their normalized bodies occur in the official test partition.",
+  "record_ids": [
+    "20newsgroups-train-01086",
+    "20newsgroups-train-01215",
+    "20newsgroups-train-01748",
+    "20newsgroups-train-01943",
+    "20newsgroups-train-01976",
+    "20newsgroups-train-03947",
+    "20newsgroups-train-03956",
+    "20newsgroups-train-08708",
+    "20newsgroups-train-09042",
+    "20newsgroups-train-09874"
+  ]
+}

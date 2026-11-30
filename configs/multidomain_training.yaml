@@ -1,0 +1,48 @@
+project:
+  random_seed: 42
+
+data:
+  root: data/raw/multidomain
+  datasets:
+    - news
+    - academic
+    - social_media
+
+training:
+  fractions:
+    - 0.10
+    - 0.25
+    - 0.50
+    - 0.75
+    - 1.00
+
+  vectorizer:
+    ngram_range: [1, 2]
+    min_df: 2
+    max_df: 0.98
+    sublinear_tf: true
+
+  models:
+    multinomial_nb:
+      alpha: 0.5
+
+    logistic_regression:
+      C: 4.0
+      max_iter: 2000
+
+    linear_svc:
+      C: 1.0
+
+    logistic_regression_balanced:
+      C: 4.0
+      max_iter: 2000
+
+    linear_svc_balanced:
+      C: 1.0
+
+evaluation:
+  selection_metric: macro_f1
+  final_test_evaluation: true
+
+output:
+  root: results/multidomain

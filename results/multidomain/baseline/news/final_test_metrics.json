@@ -1,0 +1,26 @@
+{
+  "dataset": "news",
+  "classifier": "linear_svc",
+  "selected_training_fraction": 1.0,
+  "selected_training_documents": 96000,
+  "development_documents": 120000,
+  "test_documents": 7600,
+  "number_of_classes": 4,
+  "class_labels": [
+    "Business",
+    "Sci/Tech",
+    "Sports",
+    "World"
+  ],
+  "validation_macro_f1": 0.9283089816755876,
+  "validation_accuracy": 0.9284166666666667,
+  "test_metrics": {
+    "accuracy": 0.9273684210526316,
+    "macro_precision": 0.9272247503068463,
+    "macro_recall": 0.9273684210526316,
+    "macro_f1": 0.9271978917168789,
+    "weighted_f1": 0.927197891716879
+  },
+  "selection_policy": "Highest validation macro F1; accuracy and training fraction break ties.",
+  "test_evaluated_once_after_model_selection": true
+}

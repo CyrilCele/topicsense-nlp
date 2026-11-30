@@ -384,7 +384,9 @@ def create_preprocessing_splits(
                 "evaluation_partition": (
                     "official test excluding records listed in excluded_test_ids.json"
                 ),
-                "excluded_test_ids_path": "data/interim/20newsgroups/excluded_test_ids.json",
+                "excluded_test_ids_path": (
+                    "data/interim/20newsgroups/excluded_test_ids.json"
+                ),
             },
             "decontaminated_training_sensitivity": {
                 "development_split": "decontaminated_training",

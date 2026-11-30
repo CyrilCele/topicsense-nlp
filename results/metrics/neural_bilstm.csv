@@ -1,0 +1,2 @@
+run_id,experiment_id,model,representation,training_documents,validation_documents,vocabulary_size,best_epoch,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,fit_seconds,prediction_seconds,latency_ms_per_document,throughput_documents_per_second,artifact_size_bytes
+bilstm__message_body,EXP-05,BiLSTM,message_body,9051,2263,30000,19,0.5444100751215201,0.5531535040704142,0.5453145141756538,0.5465455447170814,0.545765197779942,6144.923275028996,2.0632750980148558,0.9117433044696667,1096.7999382037356,8536928

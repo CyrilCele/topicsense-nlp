@@ -1,0 +1,18 @@
+{
+  "description": "Test record IDs excluded from the clean-test sensitivity evaluation because their normalized bodies occur in the official training partition.",
+  "record_ids": [
+    "20newsgroups-test-00375",
+    "20newsgroups-test-00523",
+    "20newsgroups-test-00771",
+    "20newsgroups-test-01544",
+    "20newsgroups-test-02069",
+    "20newsgroups-test-02663",
+    "20newsgroups-test-02673",
+    "20newsgroups-test-02882",
+    "20newsgroups-test-03660",
+    "20newsgroups-test-03930",
+    "20newsgroups-test-04933",
+    "20newsgroups-test-05144",
+    "20newsgroups-test-05731"
+  ]
+}

@@ -1,0 +1,1775 @@
+{
+  "metadata": {
+    "dataset": "20newsgroups",
+    "development_split": "data/processed/20newsgroups/splits/official_training_split.json",
+    "selected_run_id": "linear_svm__tfidf__full_message",
+    "validation_documents": 2263,
+    "misclassified_documents": 193,
+    "correctly_classified_documents": 2070,
+    "class_count": 20,
+    "test_data_used": false,
+    "example_text_representation": "Source message text excluded from generated reports. Publication excerpts require manual review and redaction.",
+    "max_examples_per_confusion_pair": 3
+  },
+  "metrics": {
+    "accuracy": 0.9147149801148917,
+    "macro_precision": 0.9169631378394547,
+    "macro_recall": 0.9125106499283483,
+    "macro_f1": 0.9137790776444368,
+    "weighted_f1": 0.9146558265644468
+  },
+  "per_class": [
+    {
+      "class_label": "alt.atheism",
+      "support": 96,
+      "correct_predictions": 89,
+      "misclassified_documents": 7,
+      "false_positives": 4,
+      "precision": 0.956989247311828,
+      "recall": 0.9270833333333334,
+      "f1_score": 0.9417989417989417
+    },
+    {
+      "class_label": "comp.graphics",
+      "support": 116,
+      "correct_predictions": 102,
+      "misclassified_documents": 14,
+      "false_positives": 28,
+      "precision": 0.7846153846153846,
+      "recall": 0.8793103448275862,
+      "f1_score": 0.8292682926829268
+    },
+    {
+      "class_label": "comp.os.ms-windows.misc",
+      "support": 118,
+      "correct_predictions": 106,
+      "misclassified_documents": 12,
+      "false_positives": 17,
+      "precision": 0.8617886178861789,
+      "recall": 0.8983050847457628,
+      "f1_score": 0.8796680497925311
+    },
+    {
+      "class_label": "comp.sys.ibm.pc.hardware",
+      "support": 118,
+      "correct_predictions": 92,
+      "misclassified_documents": 26,
+      "false_positives": 25,
+      "precision": 0.7863247863247863,
+      "recall": 0.7796610169491526,
+      "f1_score": 0.7829787234042553
+    },
+    {
+      "class_label": "comp.sys.mac.hardware",
+      "support": 115,
+      "correct_predictions": 103,
+      "misclassified_documents": 12,
+      "false_positives": 13,
+      "precision": 0.8879310344827587,
+      "recall": 0.8956521739130435,
+      "f1_score": 0.8917748917748918
+    },
+    {
+      "class_label": "comp.windows.x",
+      "support": 119,
+      "correct_predictions": 105,
+      "misclassified_documents": 14,
+      "false_positives": 16,
+      "precision": 0.8677685950413223,
+      "recall": 0.8823529411764706,
+      "f1_score": 0.875
+    },
+    {
+      "class_label": "misc.forsale",
+      "support": 117,
+      "correct_predictions": 103,
+      "misclassified_documents": 14,
+      "false_positives": 19,
+      "precision": 0.8442622950819673,
+      "recall": 0.8803418803418803,
+      "f1_score": 0.8619246861924686
+    },
+    {
+      "class_label": "rec.autos",
+      "support": 119,
+      "correct_predictions": 108,
+      "misclassified_documents": 11,
+      "false_positives": 6,
+      "precision": 0.9473684210526315,
+      "recall": 0.907563025210084,
+      "f1_score": 0.927038626609442
+    },
+    {
+      "class_label": "rec.motorcycles",
+      "support": 120,
+      "correct_predictions": 114,
+      "misclassified_documents": 6,
+      "false_positives": 4,
+      "precision": 0.9661016949152542,
+      "recall": 0.95,
+      "f1_score": 0.957983193277311
+    },
+    {
+      "class_label": "rec.sport.baseball",
+      "support": 119,
+      "correct_predictions": 115,
+      "misclassified_documents": 4,
+      "false_positives": 8,
+      "precision": 0.9349593495934959,
+      "recall": 0.9663865546218487,
+      "f1_score": 0.9504132231404959
+    },
+    {
+      "class_label": "rec.sport.hockey",
+      "support": 120,
+      "correct_predictions": 112,
+      "misclassified_documents": 8,
+      "false_positives": 3,
+      "precision": 0.9739130434782609,
+      "recall": 0.9333333333333333,
+      "f1_score": 0.9531914893617022
+    },
+    {
+      "class_label": "sci.crypt",
+      "support": 119,
+      "correct_predictions": 116,
+      "misclassified_documents": 3,
+      "false_positives": 3,
+      "precision": 0.9747899159663865,
+      "recall": 0.9747899159663865,
+      "f1_score": 0.9747899159663865
+    },
+    {
+      "class_label": "sci.electronics",
+      "support": 119,
+      "correct_predictions": 100,
+      "misclassified_documents": 19,
+      "false_positives": 8,
+      "precision": 0.9259259259259259,
+      "recall": 0.8403361344537815,
+      "f1_score": 0.8810572687224669
+    },
+    {
+      "class_label": "sci.med",
+      "support": 119,
+      "correct_predictions": 109,
+      "misclassified_documents": 10,
+      "false_positives": 5,
+      "precision": 0.956140350877193,
+      "recall": 0.9159663865546218,
+      "f1_score": 0.9356223175965666
+    },
+    {
+      "class_label": "sci.space",
+      "support": 118,
+      "correct_predictions": 115,
+      "misclassified_documents": 3,
+      "false_positives": 2,
+      "precision": 0.9829059829059829,
+      "recall": 0.9745762711864406,
+      "f1_score": 0.9787234042553191
+    },
+    {
+      "class_label": "soc.religion.christian",
+      "support": 120,
+      "correct_predictions": 116,
+      "misclassified_documents": 4,
+      "false_positives": 10,
+      "precision": 0.9206349206349206,
+      "recall": 0.9666666666666667,
+      "f1_score": 0.943089430894309
+    },
+    {
+      "class_label": "talk.politics.guns",
+      "support": 109,
+      "correct_predictions": 107,
+      "misclassified_documents": 2,
+      "false_positives": 8,
+      "precision": 0.9304347826086956,
+      "recall": 0.981651376146789,
+      "f1_score": 0.9553571428571429
+    },
+    {
+      "class_label": "talk.politics.mideast",
+      "support": 113,
+      "correct_predictions": 113,
+      "misclassified_documents": 0,
+      "false_positives": 4,
+      "precision": 0.9658119658119658,
+      "recall": 1.0,
+      "f1_score": 0.9826086956521739
+    },
+    {
+      "class_label": "talk.politics.misc",
+      "support": 93,
+      "correct_predictions": 88,
+      "misclassified_documents": 5,
+      "false_positives": 6,
+      "precision": 0.9361702127659575,
+      "recall": 0.946236559139785,
+      "f1_score": 0.9411764705882353
+    },
+    {
+      "class_label": "talk.religion.misc",
+      "support": 76,
+      "correct_predictions": 57,
+      "misclassified_documents": 19,
+      "false_positives": 4,
+      "precision": 0.9344262295081968,
+      "recall": 0.75,
+      "f1_score": 0.8321167883211679
+    }
+  ],
+  "confusion_pairs": [
+    {
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "soc.religion.christian",
+      "document_count": 8
+    },
+    {
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "document_count": 7
+    },
+    {
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.graphics",
+      "document_count": 7
+    },
+    {
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "document_count": 7
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "document_count": 6
+    },
+    {
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "document_count": 5
+    },
+    {
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.windows.x",
+      "document_count": 4
+    },
+    {
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.windows.x",
+      "document_count": 4
+    },
+    {
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "rec.sport.baseball",
+      "document_count": 4
+    },
+    {
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.graphics",
+      "document_count": 3
+    },
+    {
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.windows.x",
+      "document_count": 3
+    },
+    {
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "misc.forsale",
+      "document_count": 3
+    },
+    {
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.graphics",
+      "document_count": 3
+    },
+    {
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "document_count": 3
+    },
+    {
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.graphics",
+      "document_count": 3
+    },
+    {
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.graphics",
+      "document_count": 3
+    },
+    {
+      "actual_label": "misc.forsale",
+      "predicted_label": "rec.autos",
+      "document_count": 3
+    },
+    {
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.graphics",
+      "document_count": 3
+    },
+    {
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "misc.forsale",
+      "document_count": 3
+    },
+    {
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "talk.politics.misc",
+      "document_count": 3
+    },
+    {
+      "actual_label": "alt.atheism",
+      "predicted_label": "talk.religion.misc",
+      "document_count": 2
+    },
+    {
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "document_count": 2
+    },
+    {
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "document_count": 2
+    },
+    {
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.sys.mac.hardware",
+      "document_count": 2
+    },
+    {
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "misc.forsale",
+      "document_count": 2
+    },
+    {
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "rec.sport.baseball",
+      "document_count": 2
+    },
+    {
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "document_count": 2
+    },
+    {
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "document_count": 2
+    },
+    {
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.sys.mac.hardware",
+      "document_count": 2
+    },
+    {
+      "actual_label": "misc.forsale",
+      "predicted_label": "sci.electronics",
+      "document_count": 2
+    },
+    {
+      "actual_label": "rec.autos",
+      "predicted_label": "rec.motorcycles",
+      "document_count": 2
+    },
+    {
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "misc.forsale",
+      "document_count": 2
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.graphics",
+      "document_count": 2
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.sys.mac.hardware",
+      "document_count": 2
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "misc.forsale",
+      "document_count": 2
+    },
+    {
+      "actual_label": "sci.med",
+      "predicted_label": "comp.graphics",
+      "document_count": 2
+    },
+    {
+      "actual_label": "sci.med",
+      "predicted_label": "comp.sys.mac.hardware",
+      "document_count": 2
+    },
+    {
+      "actual_label": "soc.religion.christian",
+      "predicted_label": "alt.atheism",
+      "document_count": 2
+    },
+    {
+      "actual_label": "talk.politics.misc",
+      "predicted_label": "talk.politics.guns",
+      "document_count": 2
+    },
+    {
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "alt.atheism",
+      "document_count": 2
+    },
+    {
+      "actual_label": "alt.atheism",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "document_count": 1
+    },
+    {
+      "actual_label": "alt.atheism",
+      "predicted_label": "misc.forsale",
+      "document_count": 1
+    },
+    {
+      "actual_label": "alt.atheism",
+      "predicted_label": "soc.religion.christian",
+      "document_count": 1
+    },
+    {
+      "actual_label": "alt.atheism",
+      "predicted_label": "talk.politics.guns",
+      "document_count": 1
+    },
+    {
+      "actual_label": "alt.atheism",
+      "predicted_label": "talk.politics.mideast",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.graphics",
+      "predicted_label": "misc.forsale",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.sys.mac.hardware",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "misc.forsale",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "sci.electronics",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "talk.politics.misc",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "sci.crypt",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "sci.electronics",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "sci.med",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.windows.x",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.sys.mac.hardware",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.windows.x",
+      "predicted_label": "misc.forsale",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.windows.x",
+      "predicted_label": "talk.politics.guns",
+      "document_count": 1
+    },
+    {
+      "actual_label": "comp.windows.x",
+      "predicted_label": "talk.religion.misc",
+      "document_count": 1
+    },
+    {
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "document_count": 1
+    },
+    {
+      "actual_label": "misc.forsale",
+      "predicted_label": "sci.med",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.sys.mac.hardware",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.windows.x",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.autos",
+      "predicted_label": "misc.forsale",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.autos",
+      "predicted_label": "sci.electronics",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.autos",
+      "predicted_label": "talk.politics.guns",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "rec.autos",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "sci.space",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "talk.politics.guns",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.sport.baseball",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.sport.baseball",
+      "predicted_label": "misc.forsale",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.sport.baseball",
+      "predicted_label": "rec.autos",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.sport.baseball",
+      "predicted_label": "sci.electronics",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "comp.sys.mac.hardware",
+      "document_count": 1
+    },
+    {
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "talk.politics.misc",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.crypt",
+      "predicted_label": "comp.graphics",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.crypt",
+      "predicted_label": "sci.med",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.crypt",
+      "predicted_label": "talk.politics.mideast",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.windows.x",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "rec.autos",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "rec.motorcycles",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "rec.sport.hockey",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "sci.crypt",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.electronics",
+      "predicted_label": "talk.politics.guns",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.med",
+      "predicted_label": "comp.windows.x",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.med",
+      "predicted_label": "misc.forsale",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.med",
+      "predicted_label": "rec.sport.baseball",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.med",
+      "predicted_label": "sci.electronics",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.med",
+      "predicted_label": "sci.space",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.med",
+      "predicted_label": "soc.religion.christian",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.space",
+      "predicted_label": "comp.graphics",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.space",
+      "predicted_label": "comp.sys.mac.hardware",
+      "document_count": 1
+    },
+    {
+      "actual_label": "sci.space",
+      "predicted_label": "rec.sport.hockey",
+      "document_count": 1
+    },
+    {
+      "actual_label": "soc.religion.christian",
+      "predicted_label": "sci.med",
+      "document_count": 1
+    },
+    {
+      "actual_label": "soc.religion.christian",
+      "predicted_label": "talk.politics.mideast",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.politics.guns",
+      "predicted_label": "sci.crypt",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.politics.guns",
+      "predicted_label": "talk.politics.misc",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.politics.misc",
+      "predicted_label": "rec.sport.baseball",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.politics.misc",
+      "predicted_label": "sci.med",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.politics.misc",
+      "predicted_label": "talk.religion.misc",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "comp.windows.x",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "rec.motorcycles",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "rec.sport.hockey",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "sci.electronics",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "talk.politics.guns",
+      "document_count": 1
+    },
+    {
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "talk.politics.mideast",
+      "document_count": 1
+    }
+  ],
+  "misclassified_examples": [
+    {
+      "record_id": "20newsgroups-train-00751",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "soc.religion.christian",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01716",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "soc.religion.christian",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02642",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "soc.religion.christian",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05238",
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06326",
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06512",
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02405",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02425",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03553",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03891",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04408",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06305",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00977",
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04867",
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04963",
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01069",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05330",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06327",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-08223",
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-09020",
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-09289",
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00762",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02373",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-07892",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00336",
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "rec.sport.baseball",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04227",
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "rec.sport.baseball",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04706",
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "rec.sport.baseball",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00945",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-07843",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10141",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01421",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03518",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-11186",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04292",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06221",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10017",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00066",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03032",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03865",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00696",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06283",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-11273",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06641",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10062",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-11157",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05058",
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06114",
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10147",
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00156",
+      "actual_label": "misc.forsale",
+      "predicted_label": "rec.autos",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06142",
+      "actual_label": "misc.forsale",
+      "predicted_label": "rec.autos",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10713",
+      "actual_label": "misc.forsale",
+      "predicted_label": "rec.autos",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01546",
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03911",
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-08331",
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02466",
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06076",
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-08922",
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00369",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "talk.politics.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03630",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "talk.politics.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-08739",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "talk.politics.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00136",
+      "actual_label": "alt.atheism",
+      "predicted_label": "talk.religion.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03341",
+      "actual_label": "alt.atheism",
+      "predicted_label": "talk.religion.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00556",
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-11147",
+      "actual_label": "comp.graphics",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00996",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02985",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03362",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04172",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02451",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06228",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03037",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "rec.sport.baseball",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04199",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "rec.sport.baseball",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00484",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-11153",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04045",
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06423",
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00841",
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06081",
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05638",
+      "actual_label": "misc.forsale",
+      "predicted_label": "sci.electronics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-11068",
+      "actual_label": "misc.forsale",
+      "predicted_label": "sci.electronics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05350",
+      "actual_label": "rec.autos",
+      "predicted_label": "rec.motorcycles",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10876",
+      "actual_label": "rec.autos",
+      "predicted_label": "rec.motorcycles",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02769",
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-09184",
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06663",
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-07091",
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03480",
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10919",
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05877",
+      "actual_label": "sci.electronics",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-08848",
+      "actual_label": "sci.electronics",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05643",
+      "actual_label": "sci.med",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-09401",
+      "actual_label": "sci.med",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03102",
+      "actual_label": "sci.med",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05127",
+      "actual_label": "sci.med",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00695",
+      "actual_label": "soc.religion.christian",
+      "predicted_label": "alt.atheism",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04447",
+      "actual_label": "soc.religion.christian",
+      "predicted_label": "alt.atheism",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06430",
+      "actual_label": "talk.politics.misc",
+      "predicted_label": "talk.politics.guns",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-08181",
+      "actual_label": "talk.politics.misc",
+      "predicted_label": "talk.politics.guns",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00499",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "alt.atheism",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-09768",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "alt.atheism",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-11149",
+      "actual_label": "alt.atheism",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-08728",
+      "actual_label": "alt.atheism",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-08421",
+      "actual_label": "alt.atheism",
+      "predicted_label": "soc.religion.christian",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01899",
+      "actual_label": "alt.atheism",
+      "predicted_label": "talk.politics.guns",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10074",
+      "actual_label": "alt.atheism",
+      "predicted_label": "talk.politics.mideast",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00780",
+      "actual_label": "comp.graphics",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04135",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03230",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-07920",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "sci.electronics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-07617",
+      "actual_label": "comp.os.ms-windows.misc",
+      "predicted_label": "talk.politics.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06757",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "sci.crypt",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00728",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "sci.electronics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01099",
+      "actual_label": "comp.sys.ibm.pc.hardware",
+      "predicted_label": "sci.med",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06550",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-07049",
+      "actual_label": "comp.sys.mac.hardware",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00492",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02861",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04987",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "talk.politics.guns",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03948",
+      "actual_label": "comp.windows.x",
+      "predicted_label": "talk.religion.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06648",
+      "actual_label": "misc.forsale",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06287",
+      "actual_label": "misc.forsale",
+      "predicted_label": "sci.med",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05599",
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-07243",
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01628",
+      "actual_label": "rec.autos",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05494",
+      "actual_label": "rec.autos",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02897",
+      "actual_label": "rec.autos",
+      "predicted_label": "sci.electronics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-08805",
+      "actual_label": "rec.autos",
+      "predicted_label": "talk.politics.guns",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06813",
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "rec.autos",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04799",
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "sci.space",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00111",
+      "actual_label": "rec.motorcycles",
+      "predicted_label": "talk.politics.guns",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00535",
+      "actual_label": "rec.sport.baseball",
+      "predicted_label": "comp.sys.ibm.pc.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04511",
+      "actual_label": "rec.sport.baseball",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03051",
+      "actual_label": "rec.sport.baseball",
+      "predicted_label": "rec.autos",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03227",
+      "actual_label": "rec.sport.baseball",
+      "predicted_label": "sci.electronics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03878",
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10191",
+      "actual_label": "rec.sport.hockey",
+      "predicted_label": "talk.politics.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03793",
+      "actual_label": "sci.crypt",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06898",
+      "actual_label": "sci.crypt",
+      "predicted_label": "sci.med",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-04026",
+      "actual_label": "sci.crypt",
+      "predicted_label": "talk.politics.mideast",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10052",
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.os.ms-windows.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06669",
+      "actual_label": "sci.electronics",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-07858",
+      "actual_label": "sci.electronics",
+      "predicted_label": "rec.autos",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02971",
+      "actual_label": "sci.electronics",
+      "predicted_label": "rec.motorcycles",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03945",
+      "actual_label": "sci.electronics",
+      "predicted_label": "rec.sport.hockey",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01971",
+      "actual_label": "sci.electronics",
+      "predicted_label": "sci.crypt",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06926",
+      "actual_label": "sci.electronics",
+      "predicted_label": "talk.politics.guns",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01243",
+      "actual_label": "sci.med",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06068",
+      "actual_label": "sci.med",
+      "predicted_label": "misc.forsale",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02242",
+      "actual_label": "sci.med",
+      "predicted_label": "rec.sport.baseball",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02029",
+      "actual_label": "sci.med",
+      "predicted_label": "sci.electronics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02034",
+      "actual_label": "sci.med",
+      "predicted_label": "sci.space",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02459",
+      "actual_label": "sci.med",
+      "predicted_label": "soc.religion.christian",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03612",
+      "actual_label": "sci.space",
+      "predicted_label": "comp.graphics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-09838",
+      "actual_label": "sci.space",
+      "predicted_label": "comp.sys.mac.hardware",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05566",
+      "actual_label": "sci.space",
+      "predicted_label": "rec.sport.hockey",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-09365",
+      "actual_label": "soc.religion.christian",
+      "predicted_label": "sci.med",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06108",
+      "actual_label": "soc.religion.christian",
+      "predicted_label": "talk.politics.mideast",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01301",
+      "actual_label": "talk.politics.guns",
+      "predicted_label": "sci.crypt",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05447",
+      "actual_label": "talk.politics.guns",
+      "predicted_label": "talk.politics.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-06331",
+      "actual_label": "talk.politics.misc",
+      "predicted_label": "rec.sport.baseball",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-10508",
+      "actual_label": "talk.politics.misc",
+      "predicted_label": "sci.med",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-02780",
+      "actual_label": "talk.politics.misc",
+      "predicted_label": "talk.religion.misc",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-01679",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "comp.windows.x",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05226",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "rec.motorcycles",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-05230",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "rec.sport.hockey",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-00503",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "sci.electronics",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-11083",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "talk.politics.guns",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    },
+    {
+      "record_id": "20newsgroups-train-03427",
+      "actual_label": "talk.religion.misc",
+      "predicted_label": "talk.politics.mideast",
+      "excerpt_review_status": "withheld_pending_manual_review"
+    }
+  ]
+}

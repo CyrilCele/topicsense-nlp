@@ -1,0 +1,30 @@
+{
+  "dataset": "20newsgroups",
+  "random_seed": 42,
+  "validation_size_target": 0.2,
+  "text_preprocessing": {
+    "unicode_normalization": "NFKC",
+    "whitespace_normalization": true,
+    "lowercase_default": false,
+    "punctuation_removal": false,
+    "stopword_removal": false,
+    "stemming": false,
+    "lemmatization": false,
+    "representations_compared": [
+      "full_message",
+      "message_body"
+    ]
+  },
+  "development_documents_profiled": 11314,
+  "profile_columns": [
+    "record_id",
+    "label",
+    "partition",
+    "full_message_characters",
+    "message_body_characters",
+    "full_message_tokens",
+    "message_body_tokens"
+  ],
+  "split_manifest": "/home/nkululekocyrilcele/projects/topicsense-nlp/data/processed/20newsgroups/splits/preprocessing_split_manifest.json",
+  "profile_csv": "/home/nkululekocyrilcele/projects/topicsense-nlp/results/tables/preprocessing_profile.csv"
+}

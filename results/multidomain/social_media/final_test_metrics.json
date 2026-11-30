@@ -1,0 +1,29 @@
+{
+  "dataset": "social_media",
+  "classifier": "logistic_regression_balanced",
+  "selected_training_fraction": 1.0,
+  "selected_training_documents": 2858,
+  "development_documents": 3210,
+  "test_documents": 1693,
+  "number_of_classes": 6,
+  "class_labels": [
+    "arts_&_culture",
+    "business_&_entrepreneurs",
+    "daily_life",
+    "pop_culture",
+    "science_&_technology",
+    "sports_&_gaming"
+  ],
+  "validation_macro_f1": 0.6147247317616229,
+  "validation_accuracy": 0.7897727272727273,
+  "test_metrics": {
+    "accuracy": 0.7536916715888955,
+    "macro_precision": 0.6759636149425358,
+    "macro_recall": 0.5582345314697037,
+    "macro_f1": 0.5722097890978872,
+    "weighted_f1": 0.7498210725342891
+  },
+  "selection_policy": "Highest validation macro F1; accuracy and training fraction break ties.",
+  "model_artifact": "models/multidomain/social_media/model.joblib",
+  "test_evaluated_once_after_model_selection": true
+}

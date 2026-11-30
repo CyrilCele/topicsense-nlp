@@ -202,3 +202,42 @@ def test_split_rejects_non_reciprocal_validation_fraction(
             output_dir=tmp_path / "splits",
             validation_size=0.15,
         )
+
+
+def test_preprocess_text_removes_english_stopwords() -> None:
+    result = preprocess_text(
+        "The cat is running through the garden.",
+        remove_stopwords=True,
+    )
+
+    assert result == "cat running garden"
+
+
+def test_preprocess_text_applies_english_stemming() -> None:
+    result = preprocess_text(
+        "The cats are running and studies.",
+        remove_stopwords=True,
+        stemming=True,
+    )
+
+    assert result == "cat run studi"
+
+
+def test_preprocess_text_preserves_existing_default_behaviour() -> None:
+    text = "The cats are running."
+
+    assert preprocess_text(text) == text
+    assert preprocess_text(text, lowercase=True) == "the cats are running."
+
+
+def test_preprocess_text_applies_options_to_message_body() -> None:
+    text = "Subject: Example\n\nThe computers are running."
+
+    result = preprocess_text(
+        text,
+        representation="message_body",
+        remove_stopwords=True,
+        stemming=True,
+    )
+
+    assert result == "comput run"

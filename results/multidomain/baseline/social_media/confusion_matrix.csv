@@ -1,0 +1,7 @@
+actual/predicted,arts_&_culture,business_&_entrepreneurs,daily_life,pop_culture,science_&_technology,sports_&_gaming
+arts_&_culture,4,6,18,17,1,2
+business_&_entrepreneurs,1,32,9,16,1,19
+daily_life,0,1,105,52,0,20
+pop_culture,0,3,56,564,0,48
+science_&_technology,0,4,13,36,15,20
+sports_&_gaming,1,0,16,51,0,562

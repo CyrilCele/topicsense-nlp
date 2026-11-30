@@ -1,0 +1,331 @@
+{
+  "manifest_version": 1,
+  "generated_at_utc": "2026-11-24T18:49:15.903066+00:00",
+  "method": "substantive_normalized_exact_body_duplicates",
+  "normalization": [
+    "Unicode NFKC",
+    "case folding",
+    "whitespace normalization"
+  ],
+  "substantive_body_threshold": {
+    "minimum_words": 5,
+    "minimum_characters": 20
+  },
+  "source_files": {
+    "raw_dataset": "data/raw/20newsgroups/20newsgroups_raw.jsonl",
+    "raw_dataset_sha256": "7defc116ead34666a50becd83b14a84282b5457941a833a58f3cb10878a1fd7c",
+    "body_audit": "results/logs/dataset_body_duplicate_audit.json",
+    "body_audit_sha256": "590c6a641bcfe08ee929594427233b7308ce69b32f0e5b86418170c09c17e3c3",
+    "leakage_report": "results/logs/dataset_leakage_analysis.json",
+    "leakage_report_sha256": "92ec6b2cd3552aee6f1b354ac370a77cf05402203005d673cdb5216151a70bba"
+  },
+  "dataset": {
+    "record_count": 18846,
+    "official_train_count": 11314,
+    "official_test_count": 7532
+  },
+  "summary": {
+    "substantive_cross_partition_exact_duplicate_groups": 10,
+    "substantive_training_documents_implicated": 10,
+    "substantive_test_documents_implicated": 13,
+    "trivial_cross_partition_exact_duplicate_groups": 1,
+    "cross_partition_near_duplicate_pairs_not_excluded": 31,
+    "clean_test_document_count": 7519,
+    "decontaminated_training_document_count": 11304
+  },
+  "substantive_exact_duplicate_groups": [
+    {
+      "body_hash": "12fd5f20b5f1360ed9aa859184ec6354fab512490336595da4ed510566fe9d85",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-04933",
+          "source_split": "test",
+          "label": "sci.med"
+        },
+        {
+          "record_id": "20newsgroups-train-03956",
+          "source_split": "train",
+          "label": "sci.med"
+        }
+      ],
+      "labels": [
+        "sci.med"
+      ],
+      "label_agreement": true,
+      "normalized_word_count": 33,
+      "normalized_character_count": 188
+    },
+    {
+      "body_hash": "2c40adc991a08d70741e6ade5d7efc4f9291f8f33c57eefd5b996d15e2782d6e",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02673",
+          "source_split": "test",
+          "label": "misc.forsale"
+        },
+        {
+          "record_id": "20newsgroups-train-01748",
+          "source_split": "train",
+          "label": "misc.forsale"
+        }
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "label_agreement": true,
+      "normalized_word_count": 97,
+      "normalized_character_count": 741
+    },
+    {
+      "body_hash": "31106f2d4369487361ff0c927b4983610494d5e761fc04751a7280b470a3ab91",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-05144",
+          "source_split": "test",
+          "label": "comp.windows.x"
+        },
+        {
+          "record_id": "20newsgroups-train-09042",
+          "source_split": "train",
+          "label": "comp.windows.x"
+        }
+      ],
+      "labels": [
+        "comp.windows.x"
+      ],
+      "label_agreement": true,
+      "normalized_word_count": 3364,
+      "normalized_character_count": 21508
+    },
+    {
+      "body_hash": "4b53706cf4ca64c4b7e62803cce5629408e266a85d7fe229a7b8006670baa5bd",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02663",
+          "source_split": "test",
+          "label": "comp.sys.ibm.pc.hardware"
+        },
+        {
+          "record_id": "20newsgroups-test-05731",
+          "source_split": "test",
+          "label": "comp.sys.ibm.pc.hardware"
+        },
+        {
+          "record_id": "20newsgroups-train-01086",
+          "source_split": "train",
+          "label": "comp.os.ms-windows.misc"
+        }
+      ],
+      "labels": [
+        "comp.os.ms-windows.misc",
+        "comp.sys.ibm.pc.hardware"
+      ],
+      "label_agreement": false,
+      "normalized_word_count": 310,
+      "normalized_character_count": 1755
+    },
+    {
+      "body_hash": "68c9dfb16c892040283a6c03079c07c15007011700db1174512b4ef6713e8921",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-03930",
+          "source_split": "test",
+          "label": "comp.graphics"
+        },
+        {
+          "record_id": "20newsgroups-train-01976",
+          "source_split": "train",
+          "label": "comp.graphics"
+        }
+      ],
+      "labels": [
+        "comp.graphics"
+      ],
+      "label_agreement": true,
+      "normalized_word_count": 69,
+      "normalized_character_count": 572
+    },
+    {
+      "body_hash": "707a88c23a0282826b409c004ac7a56064a5010a4bbc709b847c42bdffea2d2e",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-03660",
+          "source_split": "test",
+          "label": "comp.os.ms-windows.misc"
+        },
+        {
+          "record_id": "20newsgroups-train-09874",
+          "source_split": "train",
+          "label": "comp.os.ms-windows.misc"
+        }
+      ],
+      "labels": [
+        "comp.os.ms-windows.misc"
+      ],
+      "label_agreement": true,
+      "normalized_word_count": 170,
+      "normalized_character_count": 1020
+    },
+    {
+      "body_hash": "77888c88c511b88b22406c1bd5175c043c6b782a8e0b62602eba679e5a736612",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-00771",
+          "source_split": "test",
+          "label": "misc.forsale"
+        },
+        {
+          "record_id": "20newsgroups-train-01943",
+          "source_split": "train",
+          "label": "misc.forsale"
+        }
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "label_agreement": true,
+      "normalized_word_count": 496,
+      "normalized_character_count": 2664
+    },
+    {
+      "body_hash": "92d359b1df7bc18478bb3d822b3d519d7892c7ba15aeef0efe14cb5f67e2c4a7",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-01544",
+          "source_split": "test",
+          "label": "misc.forsale"
+        },
+        {
+          "record_id": "20newsgroups-test-02069",
+          "source_split": "test",
+          "label": "misc.forsale"
+        },
+        {
+          "record_id": "20newsgroups-test-02882",
+          "source_split": "test",
+          "label": "misc.forsale"
+        },
+        {
+          "record_id": "20newsgroups-train-08708",
+          "source_split": "train",
+          "label": "misc.forsale"
+        }
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "label_agreement": true,
+      "normalized_word_count": 83,
+      "normalized_character_count": 541
+    },
+    {
+      "body_hash": "d473054f2151a7398c148d25f21ba5dfebeef143e78e770ee2af511ad33fd62d",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-00375",
+          "source_split": "test",
+          "label": "misc.forsale"
+        },
+        {
+          "record_id": "20newsgroups-train-03947",
+          "source_split": "train",
+          "label": "misc.forsale"
+        }
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "label_agreement": true,
+      "normalized_word_count": 69,
+      "normalized_character_count": 438
+    },
+    {
+      "body_hash": "d6ff7eed3406e33bee115ac19ebe21c891001db1003ba934a73d9d25ce367a37",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-00523",
+          "source_split": "test",
+          "label": "misc.forsale"
+        },
+        {
+          "record_id": "20newsgroups-train-01215",
+          "source_split": "train",
+          "label": "misc.forsale"
+        }
+      ],
+      "labels": [
+        "misc.forsale"
+      ],
+      "label_agreement": true,
+      "normalized_word_count": 44,
+      "normalized_character_count": 244
+    }
+  ],
+  "trivial_exact_duplicate_groups": [
+    {
+      "body_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "members": [
+        {
+          "record_id": "20newsgroups-test-02460",
+          "source_split": "test",
+          "label": "misc.forsale"
+        },
+        {
+          "record_id": "20newsgroups-train-06813",
+          "source_split": "train",
+          "label": "rec.motorcycles"
+        }
+      ],
+      "labels": [
+        "misc.forsale",
+        "rec.motorcycles"
+      ],
+      "label_agreement": false,
+      "normalized_word_count": 1,
+      "normalized_character_count": 4
+    }
+  ],
+  "near_duplicate_policy": "Near-duplicate pairs are reported separately and are not excluded by these exact-duplicate sensitivity manifests.",
+  "evaluation_tracks": {
+    "official_benchmark": {
+      "training": "Original official training partition.",
+      "evaluation": "Original official test partition.",
+      "exclusions": []
+    },
+    "clean_test_sensitivity": {
+      "training": "Original official training partition.",
+      "evaluation": "Official test partition excluding test documents with substantive exact-body duplicates in training.",
+      "excluded_test_record_ids": [
+        "20newsgroups-test-00375",
+        "20newsgroups-test-00523",
+        "20newsgroups-test-00771",
+        "20newsgroups-test-01544",
+        "20newsgroups-test-02069",
+        "20newsgroups-test-02663",
+        "20newsgroups-test-02673",
+        "20newsgroups-test-02882",
+        "20newsgroups-test-03660",
+        "20newsgroups-test-03930",
+        "20newsgroups-test-04933",
+        "20newsgroups-test-05144",
+        "20newsgroups-test-05731"
+      ]
+    },
+    "decontaminated_training_sensitivity": {
+      "training": "Official training partition excluding training documents with substantive exact-body duplicates in the official test partition.",
+      "evaluation": "Original official test partition.",
+      "excluded_training_record_ids": [
+        "20newsgroups-train-01086",
+        "20newsgroups-train-01215",
+        "20newsgroups-train-01748",
+        "20newsgroups-train-01943",
+        "20newsgroups-train-01976",
+        "20newsgroups-train-03947",
+        "20newsgroups-train-03956",
+        "20newsgroups-train-08708",
+        "20newsgroups-train-09042",
+        "20newsgroups-train-09874"
+      ]
+    }
+  }
+}
