@@ -1,236 +1,268 @@
-# TopicSense-NLP — Research Methodology
+# Methodology
 
-## 1. Introduction
+## 1. Research objective
 
-This document describes the methodology adopted in TopicSense-NLP, a supervised multi-class text classification research project using the 20 Newsgroups dataset.
+TopicSense-NLP investigates supervised multi-class text classification across three different text domains:
 
-The research compares classical machine-learning algorithms, neural-network architectures and transformer-based approaches under a consistent experimental framework.
+- News articles
+- Academic papers
+- Social-media posts
 
-The methodology covers dataset preparation, text representation, model development, evaluation and error analysis.
+The objective is to compare classical machine-learning, neural-network, and transformer-based approaches under a consistent experimental protocol. The project also investigates how performance changes as progressively larger portions of the available training data are used.
 
-## 2. Research Design
+Although the original project includes a 20 Newsgroups benchmark, the multi-domain experiments extend the evaluation to distinct datasets with different label spaces, document characteristics, class distributions, and dataset sizes.
 
-The project follows an experimental comparative research design.
+This is a supervised classification task: each document is associated with an existing category label, and models learn to predict those labels.
 
-Three model families are investigated:
+## 2. Dataset selection and preparation
 
-1. Classical machine learning.
-2. Neural networks.
-3. Transformer-based approaches.
+### 2.1 Data sources
 
-The objective is to examine the impact of model architecture and text representation on multi-class classification performance.
+Three datasets were selected to represent the target domains:
 
-The experiments use the same underlying classification task and documented data partitions.
+| Domain | Dataset source | Number of classes |
+|---|---|---:|
+| News | AG News | 4 |
+| Academic | arXiv CS subfield dataset | 6 |
+| Social media | CardiffNLP Tweet Topic Single | 6 |
 
-## 3. Dataset
+The datasets are maintained as separate classification tasks. Their labels are domain-specific and are not combined into a shared 16-class prediction problem.
 
-The 20 Newsgroups dataset contains 18,846 documents belonging to 20 topic categories.
+The original 20 Newsgroups dataset remains part of the project's historical benchmark workflow.
 
-The original partitions are:
+### 2.2 Dataset partitions
 
-| Partition | Documents |
-|---|---:|
-| Original training | 11,314 |
-| Official test | 7,532 |
-| Total | 18,846 |
+Each multi-domain dataset is organised into training, validation, and test partitions.
 
-The original training partition is divided into:
+| Domain | Training | Validation | Test | Total |
+|---|---:|---:|---:|---:|
+| News | 96,000 | 24,000 | 7,600 | 127,600 |
+| Academic | 3,292 | 412 | 412 | 4,116 |
+| Social media | 2,858 | 352 | 1,693 | 4,903 |
+| **Total** | **102,150** | **24,764** | **9,705** | **136,619** |
 
-| Development partition | Documents |
-|---|---:|
-| Training | 9,042 |
-| Validation | 2,262 |
+News and academic data use stratified partitions. The social-media dataset retains its temporal structure: training and validation data come from 2020, while the test data comes from 2021. This provides an evaluation under temporal distribution shift rather than a random split of the same period.
 
-Ten contaminated records are excluded from the original training partition before development splitting. The resulting development pool contains 11,304 documents, divided into 9,042 training and 2,262 validation documents.
+The source dataset revisions, retrieval information, class counts, partition sizes, and SHA-256 checksums are recorded in the domain-specific manifests under `data/raw/multidomain/`.
 
-The original official test partition remains intact at 7,532 documents. A separate clean-test sensitivity evaluation excludes 13 implicated records, leaving 7,519 documents.
+### 2.3 Data integrity and leakage prevention
 
-The official test partition is retained separately from model development and selection.
+Data preparation and validation check the following:
 
-## 4. Data Preparation
+- Required document text and labels are present.
+- Partition records have valid identifiers where identifiers are available.
+- Source records do not overlap across partitions by identifier.
+- Exact document text does not overlap across partitions.
+- Class distributions and partition sizes agree with the recorded manifests.
+- Dataset checksums support reproducibility and integrity verification.
 
-Data preparation involves:
+The manifests and validation procedures provide traceability between the source datasets and the prepared experimental partitions.
 
-- Dataset acquisition.
-- Dataset validation.
-- Document inspection.
-- Duplicate analysis.
-- Contamination and leakage investigation.
-- Text preprocessing.
-- Dataset partition management.
+## 3. Text preprocessing
 
-The project separates raw, intermediate and processed data.
+Preprocessing is configured according to the model family because classical and neural approaches do not necessarily require identical input transformations.
 
-Split manifests are maintained under:
+### 3.1 Classical machine-learning preprocessing
 
-`data/processed/20newsgroups/splits/`
+The classical workflow applies the shared text-preprocessing pipeline, including:
 
-The preprocessing workflow also considers two text scopes:
+1. Text normalisation and lowercasing.
+2. Stopword removal.
+3. Stemming using NLTK's Snowball Stemmer.
+4. Feature extraction from the processed text.
 
-- Full-message text.
-- Message-body text.
+The stopword list uses scikit-learn's English stopword collection. The resulting text features are supplied to the classical classifiers.
 
-This allows the experiments to investigate the influence of document headers and message content on classification performance.
+### 3.2 Neural-network preprocessing
 
-## 5. Classical Machine Learning
+The neural workflow uses a vocabulary-based representation. Its configuration specifies lowercasing, stopword removal, and stemming, together with a vocabulary limit of 30,000 tokens, a minimum token frequency of two, and a maximum sequence length of 256 tokens.
 
-The classical machine-learning experiments investigate three algorithms:
+Text is converted into token sequences and padded or truncated to the configured sequence length for model input.
 
-### 5.1 Multinomial Naive Bayes
+### 3.3 Transformer preprocessing
 
-Multinomial Naive Bayes provides a probabilistic baseline for text classification using non-negative feature representations.
+Transformer experiments use the model-specific tokenizer and preserve the full message text. The configured transformer sequence length is 128 tokens.
 
-### 5.2 Logistic Regression
+The transformer workflow does not apply the classical stemming and stopword-removal transformations. This preserves the input expected by the pretrained transformer tokenizer.
 
-Logistic Regression provides a linear classification approach that estimates class probabilities and supports multi-class prediction.
+## 4. Model families
 
-### 5.3 Linear Support Vector Machine
+Five model configurations are evaluated in each domain.
 
-Linear SVM learns separating hyperplanes in a high-dimensional feature space and provides a strong baseline for sparse text representations.
+### 4.1 Classical machine learning
 
-### 5.4 Feature Representations
+The classical experiments compare five classifier configurations using the shared text feature-extraction workflow. The candidate models are evaluated progressively, and the best configuration is selected using validation macro-F1.
 
-The classical models are evaluated using:
+The final selected classifier is refitted using the combined training and validation data before evaluation on the held-out test partition.
 
-- Bag-of-Words.
-- Term Frequency-Inverse Document Frequency (TF-IDF).
+### 4.2 TextCNN
 
-Both full-message and message-body text are considered.
+TextCNN applies convolutional filters over token representations to learn local patterns that are useful for document classification.
 
-The classical experiments contain 12 configurations.
+The model is trained using the configured vocabulary and sequence-length settings. Validation macro-F1 is used to monitor performance and determine the selected training duration.
 
-## 6. Neural-Network Experiments
+### 4.3 Bidirectional LSTM
 
-Two neural-network architectures are investigated.
+The Bidirectional Long Short-Term Memory network processes token sequences in both forward and backward directions. This enables the model to use contextual information from both sides of a sequence.
 
-### 6.1 TextCNN
+The model follows the same progressive training and validation-selection protocol as TextCNN.
 
-TextCNN uses convolutional operations over token representations to identify local textual patterns relevant to classification.
+### 4.4 Fine-tuned DistilBERT
 
-### 6.2 Bidirectional LSTM
+DistilBERT is fine-tuned for each domain-specific classification task. The experiments use the `distilbert-base-uncased` pretrained model and its corresponding tokenizer.
 
-BiLSTM processes sequences in both forward and backward directions, allowing contextual information from both directions to contribute to document representations.
+The configured maximum sequence length is 128 tokens. Training uses a learning rate of 2e-5, weight decay of 0.01, and a maximum of two epochs per progressive experiment. Validation macro-F1 is used for model selection.
 
-The neural-network experiments contain two configurations.
+### 4.5 Frozen sentence-transformer embeddings
 
-## 7. Transformer Experiments
+The frozen embedding approach uses `sentence-transformers/all-MiniLM-L6-v2` to generate document representations. The pretrained encoder remains frozen, and a Logistic Regression classifier is trained on the resulting embeddings.
 
-The transformer experiments investigate two approaches.
+This approach evaluates the usefulness of pretrained sentence representations without fine-tuning the encoder on the target dataset.
 
-### 7.1 Fine-Tuned DistilBERT
+## 5. Progressive training experiments
 
-DistilBERT is fine-tuned for supervised classification using the project dataset.
+Each model family is evaluated using five training-data fractions:
 
-This approach investigates contextual representations learned through transformer pretraining and task-specific adaptation.
+- 10%
+- 25%
+- 50%
+- 75%
+- 100%
 
-### 7.2 Frozen Sentence Transformer Embeddings
+The fractions are generated from the training partition. Where applicable, deterministic stratified sampling is used to preserve class representation.
 
-The `sentence-transformers/all-MiniLM-L6-v2` model generates sentence embeddings.
+For each domain:
 
-The embeddings are used as input features for Logistic Regression.
+- Five classical classifier configurations are evaluated at each of the five fractions.
+- TextCNN and BiLSTM are each evaluated at all five fractions.
+- DistilBERT and frozen sentence-transformer embeddings are each evaluated at all five fractions.
 
-The embedding model remains frozen during this classification workflow.
+This produces 45 progressive experiments per domain and 135 across the three domains:
 
-The transformer experiments contain two configurations.
+| Model group | Experiments per domain | Experiments across three domains |
+|---|---:|---:|
+| Classical machine learning | 25 | 75 |
+| Neural networks | 10 | 30 |
+| Transformers and sentence embeddings | 10 | 30 |
+| **Total** | **45** | **135** |
 
-## 8. Experimental Scope
+The purpose of progressive evaluation is to examine how model performance changes as more labelled training data becomes available.
 
-The complete experimental comparison contains 16 configurations:
+## 6. Validation and model selection
 
-| Model family | Configurations |
-|---|---:|
-| Classical machine learning | 12 |
-| Neural networks | 2 |
-| Transformer-based approaches | 2 |
-| **Total** | **16** |
+The validation partition is used for model selection and is kept separate from the final test evaluation.
 
-The configurations are maintained in the project configuration files and associated research workflows.
+Validation macro-F1 is the primary selection metric because it gives equal weight to each class, making it useful when class distributions are imbalanced.
 
-## 9. Evaluation Methodology
+Depending on the model family, validation results guide:
 
-Classification performance is evaluated using:
+- Selection of the training-data fraction.
+- Selection of the classical classifier configuration.
+- Neural-network early stopping and selected training duration.
+- Transformer training duration and model selection.
 
-- Accuracy.
-- Precision.
-- Recall.
-- Macro F1-score.
-- Confusion matrices.
-- Class-level classification reports.
+Accuracy is retained as a secondary measure and may be used as a tie-breaker where specified by the experiment implementation.
 
-Macro-averaged metrics provide insight into performance across all classes without weighting classes according to their sample counts.
+The validation partition is not used as the final test set.
 
-The validation partition supports model comparison and selection.
+## 7. Final refitting and held-out test evaluation
 
-The official test partition remains separate from these activities.
+After model selection, the selected configuration is refitted using the combined training and validation partitions.
 
-## 10. Model Comparison
+For neural models, the selected training duration is used during the final refit. For DistilBERT, the selected epoch count is used for the final training run rather than selecting checkpoints using the held-out test data.
 
-The model comparison process consolidates experimental results to examine differences between model families and configurations.
+The test partition is loaded for final evaluation only after model selection and final refitting have been completed.
 
-The comparison considers:
+The test data does not influence:
 
-- Model architecture.
-- Text representation.
-- Text scope.
-- Classification accuracy.
-- Macro F1-score.
-- Class-level performance.
-- Computational considerations.
+- Training-data fraction selection.
+- Vocabulary construction or feature selection.
+- Hyperparameter selection.
+- Early stopping or checkpoint selection.
+- Final model configuration selection.
 
-The strongest recorded validation configuration is Linear SVM with TF-IDF features using full-message text.
+This separation is intended to provide an unbiased estimate of generalisation to the held-out test partition, subject to the characteristics and limitations of each source dataset.
 
-Its recorded validation performance is:
+## 8. Evaluation metrics
 
-| Metric | Result |
-|---|---:|
-| Accuracy | 91.47% |
-| Macro F1-score | 0.9138 |
+The final evaluation reports multiple complementary metrics.
 
-These values represent validation performance, not official test-set performance.
+### 8.1 Accuracy
 
-## 11. Error Analysis
+Accuracy is the proportion of correctly classified test documents.
 
-Error analysis investigates incorrectly classified validation examples.
+### 8.2 Precision
 
-The analysis considers:
+Precision measures the proportion of predicted examples for a class that belong to that class.
 
-- Actual and predicted categories.
-- Misclassification patterns.
-- Class-level performance differences.
-- Potentially ambiguous documents.
-- The relationship between document content and classification errors.
+### 8.3 Recall
 
-The purpose is to understand model behaviour rather than relying exclusively on aggregate performance metrics.
+Recall measures the proportion of actual examples of a class that are correctly identified.
 
-## 12. Reproducibility
+### 8.4 Macro-F1
 
-The research methodology supports reproducibility through:
+Macro-F1 is the unweighted mean of the F1 scores across classes. It gives each class equal importance and is particularly informative when class distributions are imbalanced.
 
-- Explicit dataset partitions.
-- Version-controlled dependency specifications.
-- YAML experiment configurations.
-- Reusable Python implementations.
-- Sequentially organised notebooks.
-- Consistent evaluation procedures.
-- Automated tests.
+### 8.5 Weighted-F1
 
-The project uses `uv.lock` to record resolved dependency versions.
+Weighted-F1 averages class F1 scores using each class's support as its weight. It reflects performance while accounting for the distribution of test examples.
 
-## 13. Methodological Limitations
+### 8.6 Per-class reports and confusion matrices
 
-The findings are subject to several limitations:
+Per-class precision, recall, F1, and support are retained to identify differences in performance between categories. Confusion matrices provide a further view of which categories are most frequently confused.
 
-- All experiments use a single dataset.
-- The dataset represents historical newsgroup discussions.
-- Model performance may vary across unrelated domains.
-- Validation results do not establish official test-set performance.
-- Different model families have different computational requirements.
-- Results depend on preprocessing, feature representation and experimental configuration.
+All final model comparisons use the same domain-specific held-out test partition.
 
-Consequently, conclusions should remain within the scope of the implemented experiments.
+## 9. Experiment tracking and reproducibility
 
-## 14. Conclusion
+The project uses a fixed random seed of 42 where deterministic sampling and model configuration permit it.
 
-The methodology establishes a structured comparative framework for supervised multi-class text classification.
+Experiment configurations are stored in YAML files:
 
-By investigating classical machine learning, neural networks and transformer-based approaches, TopicSense-NLP provides an empirical examination of different modelling strategies using a common dataset and evaluation framework.
+- `configs/multidomain_neural.yaml`
+- `configs/multidomain_transformers.yaml`
+
+The experiment scripts are:
+
+- `scripts/train_multidomain_neural.py`
+- `scripts/train_multidomain_transformers.py`
+
+The corresponding training implementations are maintained under `src/topicsense/training/`.
+
+Progress records, experiment summaries, evaluation metrics, classification reports, confusion matrices, predictions, and model artifacts are saved under the `results/` and `models/` directories.
+
+The transformer workflow also records experiment fingerprints and progress information to support safe resumption and prevent completed experiments from being needlessly repeated.
+
+The original 20 Newsgroups workflow remains available in the earlier notebooks and associated project components.
+
+## 10. Notebook workflow
+
+The project retains a seven-notebook sequence:
+
+1. `01_data_exploration.ipynb` — initial data exploration.
+2. `02_preprocessing.ipynb` — preprocessing and development-data preparation.
+3. `03_classical_models.ipynb` — classical machine-learning experiments.
+4. `04_neural_networks.ipynb` — neural-network experiments, including the multi-domain workflow.
+5. `05_transformer_experiments.ipynb` — transformer and frozen-embedding experiments.
+6. `06_model_comparison.ipynb` — model comparison across the original benchmark and multi-domain experiments.
+7. `07_error_analysis.ipynb` — error analysis and per-class performance inspection.
+
+The notebooks preserve the original project structure while integrating the additional multi-domain experiments.
+
+## 11. Methodological limitations
+
+The datasets differ substantially in size, label definitions, class balance, and text characteristics. Consequently, results should primarily be interpreted within each domain rather than as a direct ranking of datasets.
+
+The academic dataset is considerably smaller than the news dataset. Its test metrics may therefore be more sensitive to individual classification errors.
+
+The social-media test partition comes from a later year than the training and validation partitions. Its results reflect both classification difficulty and temporal distribution shift. In particular, accuracy and macro-F1 can tell different stories when the test distribution is imbalanced.
+
+The pretrained transformer models also differ in computational cost and training requirements from the classical and neural approaches. Their results should be interpreted alongside those practical considerations.
+
+Finally, dataset source licensing and redistribution conditions must be checked against the original dataset terms before redistributing source records or derived data.
+
+## 12. Summary
+
+The methodology combines three-domain supervised text classification, progressive training-data evaluation, validation-based model selection, final refitting, and held-out test evaluation.
+
+The consistent separation of training, validation, and test data supports fairer comparisons between model families. Reporting accuracy alongside macro-F1, weighted-F1, per-class metrics, and confusion matrices provides a more complete assessment of performance across domains with different class distributions.

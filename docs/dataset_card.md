@@ -1,188 +1,254 @@
 # TopicSense-NLP — Dataset Card
 
-**Dataset:** 20 Newsgroups  
-**Internal identifier:** `20newsgroups`  
+**Project:** TopicSense-NLP
+**Task:** Supervised multi-class text classification
 **Project version:** 1.0.0
 
 ## 1. Dataset Overview
 
-TopicSense-NLP uses the 20 Newsgroups dataset as its supervised multi-class text classification benchmark.
+TopicSense-NLP investigates supervised text classification across four dataset sources:
 
-The dataset contains historical Usenet discussion documents grouped into 20 newsgroup categories.
+1. 20 Newsgroups — historical Usenet discussions and the original benchmark.
+2. AG News — news article classification.
+3. arXiv CS Subfield — academic research-paper classification.
+4. Tweet Topic Single — social-media topic classification.
 
-Each document is associated with a predefined category label.
+The multi-domain experiments use the three latter datasets to evaluate generalisation across different types of text. The original 20 Newsgroups experiments remain part of the project's earlier research workflow.
 
-The dataset is used to investigate text classification, document representation, model comparison and classification errors.
+This is a supervised classification project. Documents are assigned to predefined labels; the experiments do not perform unsupervised topic discovery.
 
-## 2. Dataset Characteristics
+## 2. Multi-Domain Dataset Summary
 
-| Characteristic | Value |
-|---|---:|
-| Total documents | 18,846 |
-| Number of classes | 20 |
-| Original training documents | 11,314 |
-| Original test documents | 7,532 |
-| Development training documents | 9,042 |
-| Validation documents | 2,262 |
-| Language | English |
-| Data modality | Text |
-| Classification type | Supervised multi-class |
+| Domain | Source dataset | Training | Validation | Test | Classes |
+|---|---|---:|---:|---:|---:|
+| News | AG News | 96,000 | 24,000 | 7,600 | 4 |
+| Academic | arXiv CS Subfield | 3,292 | 412 | 412 | 6 |
+| Social media | Tweet Topic Single | 2,858 | 352 | 1,693 | 6 |
+| **Total** | | **102,150** | **24,764** | **9,705** | **16 domain-specific classes** |
 
-The development training and validation partitions originate from the original training partition.
+The class labels are specific to each domain. The 16 labels must not be interpreted as one shared classification label space.
 
-The official test partition remains separate from model selection.
+## 3. Dataset Sources and Provenance
 
-## 3. Source and Acquisition
+The multi-domain datasets were retrieved from Hugging Face Hub repositories. The manifests record the repository, source revision, retrieval timestamp, partition information and SHA-256 checksums.
 
-The dataset is acquired using the scikit-learn `fetch_20newsgroups` interface.
+| Domain | Hugging Face repository | Pinned revision |
+|---|---|---|
+| News | `fancyzhx/ag_news` | `eb185aade064a813bc0b7f42de02595523103ca4` |
+| Academic | `Tiansve/arxiv-cs-subfield` | `0c6d64894d3bc8af596af86883081b63ac3caf01` |
+| Social media | `cardiffnlp/tweet_topic_single` | `87b7a0d1c402dbb481db649569c556d9aa27ac05` |
 
-Original dataset information:
+The source manifests are stored at:
 
-- Original dataset source: https://people.csail.mit.edu/jrennie/20Newsgroups/
-- scikit-learn dataset documentation: https://scikit-learn.org/stable/datasets/real_world.html
+- `data/raw/multidomain/news/manifest.json`
+- `data/raw/multidomain/academic/manifest.json`
+- `data/raw/multidomain/social_media/manifest.json`
 
-The acquisition and validation procedures are implemented through the project's data-ingestion functionality.
+The manifests identify the retrieval time as 30 November 2026 and record random seed 42.
 
-## 4. Topic Categories
+### 3.1 News
 
-The dataset contains the following 20 categories:
+The news dataset is AG News, retrieved from `fancyzhx/ag_news`.
 
-1. `alt.atheism`
-2. `comp.graphics`
-3. `comp.os.ms-windows.misc`
-4. `comp.sys.ibm.pc.hardware`
-5. `comp.sys.mac.hardware`
-6. `comp.windows.x`
-7. `misc.forsale`
-8. `rec.autos`
-9. `rec.motorcycles`
-10. `rec.sport.baseball`
-11. `rec.sport.hockey`
-12. `sci.crypt`
-13. `sci.electronics`
-14. `sci.med`
-15. `sci.space`
-16. `soc.religion.christian`
-17. `talk.politics.guns`
-18. `talk.politics.mideast`
-19. `talk.politics.misc`
-20. `talk.religion.misc`
+The four labels are:
 
-## 5. Data Organisation
+- `Business`
+- `Sci/Tech`
+- `Sports`
+- `World`
 
-The repository organises the dataset into three processing stages:
+The train and validation partitions contain 24,000 and 6,000 documents per class, respectively. The test partition contains 1,900 documents per class.
 
-| Directory | Purpose |
-|---|---|
-| `data/raw/` | Acquired source data |
-| `data/interim/` | Intermediate processing outputs |
-| `data/processed/` | Prepared data and partition information |
+### 3.2 Academic Papers
 
-Processed split information is maintained in:
+The academic dataset is `Tiansve/arxiv-cs-subfield`.
 
-`data/processed/20newsgroups/splits/`
+The six labels are:
 
-The split manifests include:
+- `ai_general`
+- `cl_nlp`
+- `cv_vision`
+- `ir_retrieval`
+- `lg_ml`
+- `stat_ml`
 
-- `official_training_split.json`
-- `decontaminated_training_split.json`
-- `preprocessing_split_manifest.json`
+The dataset contains approximately balanced class distributions across its training, validation and test partitions.
 
-These files support consistent partition handling throughout the research workflow.
+### 3.3 Social Media
 
-## 6. Data Splitting Strategy
+The social-media dataset is `cardiffnlp/tweet_topic_single`.
 
-The original dataset provides separate training and test partitions.
+The six labels are:
 
-The original training partition is divided into:
+- `arts_&_culture`
+- `business_&_entrepreneurs`
+- `daily_life`
+- `pop_culture`
+- `science_&_technology`
+- `sports_&_gaming`
+
+The class distribution is imbalanced. In particular, the training data has substantially fewer examples for arts and culture, business and entrepreneurs, and science and technology than for pop culture and sports and gaming.
+
+## 4. Partitioning Strategy
+
+The multi-domain datasets use two partitioning strategies.
+
+### 4.1 Stratified Partitions
+
+News and academic data use a stratified training-validation split alongside the source test partition.
+
+| Domain | Training | Validation | Test | Total |
+|---|---:|---:|---:|---:|
+| News | 96,000 | 24,000 | 7,600 | 127,600 |
+| Academic | 3,292 | 412 | 412 | 4,116 |
+
+Stratification preserves the class distribution across partitions as closely as possible.
+
+### 4.2 Temporal Partitions
+
+Social-media data uses a temporal partition policy:
+
+| Partition | Source split | Documents |
+|---|---|---:|
+| Training | `train_2020` | 2,858 |
+| Validation | `validation_2020` | 352 |
+| Test | `test_2021` | 1,693 |
+
+The 2021 test partition is later than the 2020 development partitions. This design provides an evaluation under temporal distribution shift rather than a random stratified split.
+
+The difference in time period and class distribution must be considered when interpreting social-media test results.
+
+## 5. Data Integrity
+
+The three multi-domain manifests record the following integrity checks:
+
+| Domain | Cross-split source-ID overlap | Cross-split exact-text overlap |
+|---|---:|---:|
+| News | 0 | 0 |
+| Academic | 0 | 0 |
+| Social media | 0 | 0 |
+
+These checks indicate that no source-ID or exact-text overlap was detected between the partitions under the recorded checks.
+
+Each manifest also records the SHA-256 checksum of its train, validation and test JSONL files. These checksums support verification of the prepared dataset files.
+
+The JSONL records use text and label fields. Social-media records additionally use an ID field. The news and academic manifests do not specify a source ID field.
+
+No text preprocessing is applied during dataset acquisition. Preprocessing is performed by the experiment pipelines according to their configurations.
+
+## 6. Original 20 Newsgroups Benchmark
+
+The original project workflow also uses the 20 Newsgroups dataset.
+
+It contains 18,846 documents across 20 newsgroup categories:
 
 | Partition | Documents |
 |---|---:|
-| Development training | 9,042 |
-| Validation | 2,262 |
-| Total | 11,304 |
+| Original training | 11,314 |
+| Official test | 7,532 |
+| Total | 18,846 |
 
-Ten records are excluded from the original training partition during decontamination. The resulting development pool contains 11,304 documents. Its training and validation partitions contain 9,042 and 2,262 documents, respectively.
+The original training partition is decontaminated and divided into 9,042 development-training documents and 2,262 validation documents. Ten records are excluded from the original training partition during decontamination.
 
-The original official test partition contains 7,532 documents and remains unchanged.
+A separate clean-test sensitivity evaluation excludes 13 implicated records from the unchanged official test partition, producing a 7,519-document sensitivity subset.
 
-A separate clean-test sensitivity evaluation excludes 13 test records implicated by normalized body-text overlap with the official training partition. This produces a clean-test evaluation subset of 7,519 documents. The exclusion does not modify the original official test partition.
+These 20 Newsgroups partitions and sensitivity results belong to the original benchmark workflow. They are distinct from the three multi-domain datasets.
 
-The development training partition is used for model fitting. The validation partition supports model comparison and error analysis.
+## 7. Data Storage
 
-The official test partition is kept separate from model selection. The clean-test subset is used only for the separately reported contamination-sensitivity evaluation.
+The multi-domain data is organised as follows:
 
-## 7. Data Quality and Integrity
+```text
+data/
+└── raw/
+    └── multidomain/
+        ├── news/
+        │   ├── manifest.json
+        │   ├── train.jsonl
+        │   ├── validation.jsonl
+        │   └── test.jsonl
+        ├── academic/
+        │   ├── manifest.json
+        │   ├── train.jsonl
+        │   ├── validation.jsonl
+        │   └── test.jsonl
+        └── social_media/
+            ├── manifest.json
+            ├── train.jsonl
+            ├── validation.jsonl
+            └── test.jsonl
+```
 
-Dataset preparation considers:
+Generated datasets, model checkpoints, reports and evaluation outputs are maintained locally and are not necessarily distributed with the repository.
 
-- Missing or invalid document content.
-- Document duplication.
-- Label validity.
-- Class distribution.
-- Data partition integrity.
-- Potential overlap and contamination between partitions.
+## 8. Licensing and Redistribution
 
-Duplicate and contamination analysis supports the identification of potential data leakage.
+Dataset availability on Hugging Face does not by itself establish unrestricted redistribution rights.
 
-The project maintains split manifests to support consistent use of the prepared partitions.
+The source manifests record these licensing qualifications:
 
-## 8. Text Representation
+- **AG News:** Verify the original AG News terms before redistribution.
+- **arXiv CS Subfield:** Hugging Face metadata reports CC-BY-4.0, while the dataset card also describes non-commercial research-use conditions. Review the source terms and reconcile these statements before redistribution.
+- **Tweet Topic Single:** Hugging Face metadata reports `other`; exact redistribution terms require verification.
 
-The experiments investigate different representations of document text.
-
-These include:
-
-- Full-message text.
-- Message-body text.
-- Bag-of-Words features.
-- TF-IDF features.
-- Transformer-based representations.
-- Sentence Transformer embeddings.
-
-Different representations are evaluated within the corresponding modelling experiments.
+Users should consult the source repositories and original dataset terms before redistributing dataset contents or using them for purposes beyond the documented research.
 
 ## 9. Intended Uses
 
-The dataset supports research into:
+The datasets support:
 
-- Supervised text classification.
-- Multi-class document categorisation.
-- Classical machine-learning baselines.
+- Supervised multi-class text classification.
+- News article categorisation.
+- Academic paper classification.
+- Social-media topic classification.
+- Comparison of classical machine-learning models.
 - Neural text classification.
-- Transformer-based text classification.
-- Text representation comparisons.
+- Transformer fine-tuning and frozen-embedding approaches.
+- Progressive training-size experiments.
+- Cross-domain analysis of classification behaviour.
 - Classification error analysis.
 
-## 10. Limitations and Considerations
+## 10. Limitations
 
-The 20 Newsgroups dataset has several limitations:
+The datasets have different sizes, label spaces, class distributions and partitioning strategies. Their results should therefore be interpreted within each domain rather than as a direct comparison of identical classification tasks.
 
-- It represents historical Usenet discussions rather than contemporary online communication.
-- Its topic categories do not represent all possible document classification domains.
-- Some documents contain headers, signatures and quoted material that can influence classification.
-- Historical vocabulary and communication conventions may differ from modern text.
-- The dataset may contain duplicated or closely related documents.
-- Performance on this dataset does not establish generalisation to unrelated datasets or domains.
+Additional limitations include:
 
-Results should therefore be interpreted within the context of the dataset and experimental design.
+- The news dataset contains four predefined categories and does not represent every type of news content.
+- The academic dataset covers selected computer-science subfields rather than the full range of academic research.
+- The social-media dataset is imbalanced and uses a temporally later test partition.
+- Social-media language, vocabulary and topic distributions may change over time.
+- Dataset labels may not capture every reasonable interpretation of a document.
+- Performance on these datasets does not establish generalisation to all unseen domains or languages.
+- Dataset licensing and redistribution conditions require source-level review.
+
+The original 20 Newsgroups dataset additionally represents historical Usenet discussions rather than contemporary online communication.
 
 ## 11. Ethical Considerations
 
-The dataset contains historical user-generated text.
+The datasets contain text documents, including user-generated social-media content. They are used for topic classification research.
 
-Although it is used for academic and technical research, its content should be treated responsibly.
+Predictions should not be treated as assessments of an author's identity, personal characteristics, beliefs or intentions. Dataset use should respect the source terms, privacy expectations and applicable requirements.
 
-Classification results should not be interpreted as reliable assessments of individual authors, their identities or their personal characteristics.
+## 12. Reproducibility
 
-## 12. References
+Reproducibility is supported through:
 
-- Lang, K. (1995). NewsWeeder: Learning to filter netnews. *Proceedings of the 12th International Conference on Machine Learning*.
-- scikit-learn documentation: https://scikit-learn.org/stable/datasets/real_world.html
-- Original 20 Newsgroups dataset: https://people.csail.mit.edu/jrennie/20Newsgroups/
+- Pinned source repository revisions.
+- Dataset manifests.
+- Recorded retrieval timestamps.
+- Partition counts and class distributions.
+- SHA-256 file checksums.
+- Recorded random seed.
+- Explicit experiment configurations.
+- Separate training, validation and test partitions.
+
+The manifests provide a record of the dataset versions and partition characteristics used by the multi-domain experiments.
 
 ## 13. Summary
 
-The 20 Newsgroups dataset provides the common experimental foundation for TopicSense-NLP.
+TopicSense-NLP combines its original 20 Newsgroups benchmark with three multi-domain datasets covering news, academic papers and social media.
 
-Its documented partitions, preprocessing procedures and quality assessments support consistent and reproducible supervised multi-class text classification experiments.
+The multi-domain datasets contain 136,619 documents in total, including 102,150 training documents, 24,764 validation documents and 9,705 test documents.
+
+Their documented provenance, partitioning, integrity checks and limitations provide the foundation for the project's progressive supervised classification experiments.

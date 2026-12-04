@@ -1,167 +1,187 @@
-# TopicSense-NLP — Model Card
+# TopicSense-NLP Model Card
 
-## 1. Model Overview
+**Project:** TopicSense-NLP
+**Task:** Supervised multi-class text classification
+**Status:** Experimental models trained and evaluated
+**Primary evaluation:** Held-out test sets for three text domains
 
-**Project:** TopicSense-NLP  
-**Task:** Supervised multi-class text classification  
-**Dataset:** 20 Newsgroups  
-**Number of classes:** 20  
-**Project version:** 1.0.0
+## 1. Model overview
 
-TopicSense-NLP investigates multiple model families for assigning documents to predefined newsgroup categories.
+TopicSense-NLP investigates supervised multi-class text classification across three domains:
 
-The project evaluates classical machine-learning algorithms, neural networks and transformer-based approaches.
+- News articles
+- Academic papers
+- Social-media posts
 
-This model card documents the evaluated model families and the strongest recorded validation configuration.
+The project compares five model configurations:
 
-## 2. Intended Task
+1. Classical machine-learning classifiers using shared text preprocessing and feature extraction.
+2. TextCNN neural network.
+3. Bidirectional LSTM (BiLSTM) neural network.
+4. Fine-tuned DistilBERT.
+5. Frozen Sentence Transformer embeddings with a Logistic Regression classifier.
 
-The classification task is to predict one of 20 predefined topic categories from the text of a newsgroup document.
+The task is supervised classification: each document is assigned one label from the relevant domain's predefined label set. The project does not perform unsupervised topic discovery.
 
-The task is supervised because model training uses documents associated with known category labels.
+## 2. Intended use
 
-The project investigates:
+The models are intended for:
 
-- Document classification.
-- Multi-class text categorisation.
-- Model comparison.
-- Text representation.
-- Classification error analysis.
+- Research and educational experimentation in multi-domain text classification.
+- Comparing classical, neural, and transformer-based approaches.
+- Investigating how model performance changes as training data increases.
+- Studying classification performance across different document types and label distributions.
 
-## 3. Evaluated Model Families
+The models are experimental baselines. They have not been established as production-ready systems and should not be used as the sole basis for consequential decisions.
 
-### 3.1 Classical Machine Learning
+## 3. Data used
 
-The classical models include:
+The experiments use three domain-specific datasets.
 
-- Multinomial Naive Bayes.
-- Logistic Regression.
-- Linear Support Vector Machine.
+| Domain | Training | Validation | Test | Classes |
+|---|---:|---:|---:|---:|
+| News | 96,000 | 24,000 | 7,600 | 4 |
+| Academic | 3,292 | 412 | 412 | 6 |
+| Social media | 2,858 | 352 | 1,693 | 6 |
+| **Total** | **102,150** | **24,764** | **9,705** | **16 domain-specific labels** |
 
-The experiments use Bag-of-Words and TF-IDF representations.
+The labels are defined separately for each domain; this is not a shared 16-class classification task.
 
-Both full-message and message-body text are considered.
+Dataset sources:
 
-### 3.2 Neural Networks
+- News: `fancyzhx/ag_news`
+- Academic: `Tiansve/arxiv-cs-subfield`
+- Social media: `cardiffnlp/tweet_topic_single`
 
-The neural architectures include:
+The dataset card (`docs/dataset_card.md`) documents source revisions, split sizes, class distributions, integrity checks, and licensing considerations.
 
-- TextCNN.
-- Bidirectional LSTM (BiLSTM).
+## 4. Model configurations
 
-These approaches investigate learned neural representations for document classification.
+### 4.1 Classical machine learning
 
-### 3.3 Transformer-Based Models
+Classical classifiers use the project's shared text-preprocessing and feature-extraction workflow. Candidate configurations are compared using validation performance. The selected configuration is refitted on the combined training and validation data before final test evaluation.
 
-The transformer approaches include:
+### 4.2 TextCNN
 
-- Fine-tuned DistilBERT.
-- Frozen `sentence-transformers/all-MiniLM-L6-v2` embeddings with Logistic Regression.
+TextCNN is a convolutional neural network for text classification. It uses tokenised input and a learned vocabulary representation to identify local textual patterns associated with the target classes.
 
-The first approach adapts a pretrained transformer to the classification task.
+### 4.3 BiLSTM
 
-The second approach uses fixed sentence embeddings as input to a separate classifier.
+The BiLSTM model uses bidirectional recurrent layers to represent sequential context from both directions. It is trained using the same progressive data fractions and validation-based model-selection protocol as TextCNN.
 
-## 4. Selected Validation Configuration
+### 4.4 Fine-tuned DistilBERT
 
-The strongest recorded validation configuration is:
+DistilBERT is fine-tuned for each domain's classification task. The selected training duration is determined using validation performance. The final model is refitted using the combined training and validation data.
 
-**Linear Support Vector Machine with TF-IDF features using full-message text.**
+### 4.5 Frozen Sentence Transformer embeddings
 
-Its recorded validation metrics are:
+The frozen Sentence Transformer configuration uses `sentence-transformers/all-MiniLM-L6-v2` to generate document embeddings. The embedding model remains frozen, and a Logistic Regression classifier is trained on the resulting representations.
 
-| Metric | Validation result |
-|---|---:|
-| Accuracy | 91.47% |
-| Macro F1-score | 0.9138 |
+## 5. Evaluation protocol
 
-These figures are validation results.
+The project uses a progressive training design with fractions of:
 
-They must not be represented as official test-set performance.
+- 10%
+- 25%
+- 50%
+- 75%
+- 100%
 
-## 5. Training and Evaluation Data
+The evaluation protocol separates training, model selection, and final testing:
 
-The dataset partitions are:
+1. Progressive training subsets are drawn from the training partition.
+2. Validation data is used for model selection, hyperparameter decisions, and early stopping where applicable.
+3. The selected configuration is refitted using the combined training and validation partitions.
+4. The held-out test partition is evaluated after final refitting.
 
-| Partition | Documents | Purpose |
-|---|---:|---|
-| Development training | 9,042 | Model fitting |
-| Validation | 2,262 | Model comparison and error analysis |
-| Official test | 7,532 | Separate held-out evaluation |
+Test data is not used for training, preprocessing decisions, vocabulary construction, checkpoint selection, or model selection.
 
-The development pool contains 11,304 documents after excluding 10 contaminated training records. It is divided into 9,042 training and 2,262 validation documents. The official test partition remains unchanged. The separate clean-test sensitivity evaluation uses 7,519 documents after excluding 13 implicated test records.
+The primary selection metric is validation macro F1. Final test reporting includes accuracy, precision, recall, macro F1, weighted F1, per-class classification metrics, and confusion matrices.
 
-The official test partition is kept separate from model selection.
+## 6. Final test results
 
-## 6. Evaluation Metrics
+The following table reports the final held-out test accuracy and macro F1 for all 15 domain-model combinations.
 
-The project evaluates classification performance using:
+| Domain | Model | Accuracy | Macro F1 |
+|---|---|---:|---:|
+| News | Classical Linear SVC | 92.74% | 92.72% |
+| News | TextCNN | 90.97% | 90.96% |
+| News | BiLSTM | 91.11% | 91.08% |
+| News | Fine-tuned DistilBERT | 94.76% | 94.77% |
+| News | Frozen Sentence Transformer | 89.63% | 89.62% |
+| Academic | Classical Linear SVC | 75.00% | 74.65% |
+| Academic | TextCNN | 63.83% | 64.48% |
+| Academic | BiLSTM | 62.62% | 62.63% |
+| Academic | Fine-tuned DistilBERT | 71.36% | 70.82% |
+| Academic | Frozen Sentence Transformer | 73.06% | 72.91% |
+| Social media | Classical balanced Logistic Regression | 75.37% | 57.22% |
+| Social media | TextCNN | 66.86% | 39.23% |
+| Social media | BiLSTM | 63.67% | 37.73% |
+| Social media | Fine-tuned DistilBERT | 84.58% | 62.86% |
+| Social media | Frozen Sentence Transformer | 82.58% | 62.61% |
 
-- Accuracy.
-- Precision.
-- Recall.
-- Macro F1-score.
-- Confusion matrices.
-- Class-level classification reports.
+Results are rounded to two decimal places. Detailed metrics, per-class reports, confusion matrices, and predictions are stored under `results/multidomain/`.
 
-Macro F1-score provides a class-balanced perspective by calculating performance across categories without weighting them by their support.
+## 7. Performance interpretation
 
-## 7. Intended Use
+### News
 
-The evaluated models are intended for research and educational investigation of supervised text classification.
+News classification produces the strongest and most consistent results. Fine-tuned DistilBERT achieves the highest test accuracy and macro F1 among the evaluated configurations. The classical Linear SVC and both neural models also provide strong baselines.
 
-Potential applications within the scope of the research include:
+### Academic papers
 
-- Categorising documents by topic.
-- Comparing classification algorithms.
-- Investigating text representations.
-- Studying model errors.
-- Evaluating multi-class classification approaches.
+Academic classification is more challenging than news classification. The classical Linear SVC achieves the highest macro F1 in this domain, while the frozen Sentence Transformer configuration performs competitively. The smaller dataset limits the amount of labelled training information available to the models.
 
-The reported performance applies to the documented dataset and experimental conditions.
+### Social-media posts
 
-## 8. Limitations
+Social-media results require particular care when interpreting accuracy. The test set comes from 2021, while the training and validation data come from 2020. This temporal separation introduces distribution shift.
 
-The models have several important limitations:
+The test set is also imbalanced. The difference between accuracy and macro F1 indicates that performance is not uniform across classes. Fine-tuned DistilBERT achieves the highest macro F1 among the evaluated social-media models, but minority-class performance remains a limitation.
 
-- They are evaluated on the 20 Newsgroups dataset.
-- The dataset consists of historical Usenet discussions.
-- The models may not generalise to contemporary communication or unrelated domains.
-- Classification performance can be influenced by document headers, quoted text and signatures.
-- Similar documents and duplicated content can affect evaluation if data partitions are not properly controlled.
-- Aggregate metrics do not fully describe class-specific errors.
-- Validation performance does not establish independent official test-set performance.
+## 8. Limitations and risks
 
-## 9. Ethical Considerations
+- **Domain dependence:** A model trained for one domain should not be assumed to perform well on another.
+- **Dataset size:** The academic and social-media training sets are substantially smaller than the news training set.
+- **Class imbalance:** Uneven class distributions can produce high accuracy alongside weaker minority-class performance.
+- **Temporal distribution shift:** Social-media language and topic distributions may change over time. The 2021 test set may not represent future data.
+- **Label definitions:** Models learn the supplied dataset labels and inherit their scope, ambiguity, and potential annotation limitations.
+- **Language coverage:** These experiments do not establish reliable performance on languages or dialects outside the datasets' represented text.
+- **Generalisation:** Held-out performance on these datasets does not guarantee performance on other sources, platforms, or time periods.
+- **Computational requirements:** Fine-tuning transformer models requires more computational resources than the classical baselines.
 
-The models classify documents according to topic categories.
+## 9. Ethical considerations
 
-They are not designed to identify authors, infer personal characteristics or make decisions about individuals.
+Automated text classification can produce incorrect or misleading labels. Predictions should be reviewed when used in research or other applications where classification errors matter.
 
-Predictions should be interpreted as automated topic classifications rather than definitive assessments of document meaning or author intent.
+Social-media text may contain personal, sensitive, or context-dependent information. Users should consider privacy, dataset terms, and the potential consequences of automated classification before deploying these models.
 
-## 10. Reproducibility
+The project does not establish that model predictions are unbiased or suitable for decisions affecting individuals or groups.
 
-Reproducibility is supported by:
+## 10. Reproducibility and artifacts
 
-- Version-controlled source code.
-- Configuration files.
-- Documented dataset partitions.
-- The `uv.lock` dependency lockfile.
-- Sequential research notebooks.
-- Reusable model implementations.
-- Consistent evaluation procedures.
+The repository includes:
 
-## 11. Appropriate Interpretation
+- Dataset manifests and integrity information.
+- Configuration files for the training workflows.
+- Training scripts and reusable source modules.
+- Progressive experiment summaries.
+- Final evaluation metrics and classification reports.
+- Confusion matrices and test predictions.
+- Saved model artifacts.
+- Unit tests and numbered Jupyter notebooks documenting the workflow.
 
-The validation results demonstrate performance under the documented experimental conditions.
+The principal result directories are:
 
-They should not be interpreted as evidence of universal text-classification performance.
+- `results/multidomain/news/`
+- `results/multidomain/academic/`
+- `results/multidomain/social_media/`
 
-Independent evaluation on additional datasets would be necessary before making claims about generalisation beyond the 20 Newsgroups benchmark.
+The original 20 Newsgroups experiments remain part of the repository as a separate benchmark workflow. Their results should not be conflated with the multi-domain results documented in this model card.
 
-## 12. Conclusion
+## 11. Appropriate interpretation
 
-TopicSense-NLP provides a comparative investigation of classical machine learning, neural networks and transformer-based approaches to supervised multi-class text classification.
+The reported metrics describe performance on the specified held-out test partitions under the documented evaluation protocol. They should not be interpreted as guarantees of real-world performance.
 
-The model card documents the evaluated approaches, intended task, validation results, limitations and appropriate interpretation of the findings.
+For comparisons across models, macro F1 is particularly informative because it gives equal weight to each class. Accuracy and weighted F1 provide complementary views, especially where class distributions are uneven.
+
+**Overall conclusion:** Fine-tuned DistilBERT provides the strongest results for news and social-media classification, while classical Linear SVC performs best on the academic dataset by macro F1. The results demonstrate that model performance depends on domain, dataset size, label distribution, and temporal characteristics.

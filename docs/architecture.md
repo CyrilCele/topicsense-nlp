@@ -1,57 +1,70 @@
-# TopicSense-NLP — Architecture
+# TopicSense-NLP Architecture
 
-**Project:** TopicSense-NLP  
-**Version:** 1.0.0  
-**Status:** Final research implementation
+**Project:** TopicSense-NLP
+**Task:** Supervised multi-class text classification
+**Status:** Experimental implementation complete
 
-## 1. Overview
+## 1. System overview
 
-TopicSense-NLP is a modular Python research project for supervised multi-class text classification using the 20 Newsgroups dataset.
+TopicSense-NLP is a Python-based research project for supervised multi-class text classification. It implements and compares classical machine-learning, neural-network, and transformer-based approaches.
 
-The implementation provides reusable functionality for dataset ingestion, validation, preprocessing, feature extraction, model training, evaluation, experiment comparison and error analysis.
+The project supports four dataset workflows:
 
-The project is organised around a Python package, configuration files, research notebooks and supporting scripts.
+1. The original 20 Newsgroups benchmark.
+2. News article classification.
+3. Academic paper classification.
+4. Social-media post classification.
 
-## 2. Architectural Principles
+The three multi-domain datasets are evaluated independently because their label spaces and data characteristics differ.
 
-The implementation follows these principles:
+The system is organised into reusable Python modules, configuration files, command-line training scripts, experiment outputs, tests, and numbered Jupyter notebooks.
 
-- **Modularity:** Responsibilities are separated into focused Python modules.
-- **Reproducibility:** Configurations, data partitions and dependency versions are maintained explicitly.
-- **Separation of concerns:** Data processing, preprocessing, modelling and evaluation are distinct.
-- **Reusability:** Shared functionality is implemented in the Python package.
-- **Testability:** Core functionality is supported by automated tests.
-- **Research integrity:** Training, validation and official test data have distinct roles.
+## 2. Architectural principles
 
-## 3. Technology Stack
+The architecture follows these principles:
+
+- **Separation of concerns:** Data preparation, preprocessing, feature extraction, model training, evaluation, and reporting are implemented as distinct responsibilities.
+- **Reproducibility:** Experiments use fixed random seeds, configuration files, recorded dataset manifests, and saved outputs.
+- **Progressive experimentation:** Models are evaluated at increasing training-data fractions.
+- **Validation-based selection:** Validation macro F1 guides model selection and early stopping where applicable.
+- **Held-out testing:** Test data is reserved for final evaluation after model selection and refitting.
+- **Reusable implementation:** Training workflows are implemented in Python modules and invoked through scripts and notebooks.
+- **Traceability:** Results, predictions, confusion matrices, model artifacts, and experiment summaries are stored in structured directories.
+
+## 3. Technology stack
 
 | Component | Technology |
 |---|---|
 | Programming language | Python 3.12 |
-| Environment management | uv |
-| Numerical computing | NumPy |
-| Data manipulation | pandas |
+| Environment and dependency management | uv |
+| Data processing | NumPy, pandas |
 | Classical machine learning | scikit-learn |
 | Neural networks | PyTorch |
-| Transformer models | Hugging Face Transformers |
+| Transformer fine-tuning | Hugging Face Transformers |
 | Sentence embeddings | Sentence Transformers |
-| Configuration | YAML / PyYAML |
-| Research environment | JupyterLab |
-| Visualisation | Matplotlib and Seaborn |
+| Configuration | YAML |
+| Interactive experimentation | Jupyter |
+| Visualisation | Matplotlib, Seaborn |
 | Testing | pytest |
-| Linting and formatting | Ruff |
-| Static type checking | mypy |
+| Code quality | Ruff, mypy |
 
-The authoritative dependency definitions are `pyproject.toml` and `uv.lock`.
+The exact dependency versions are maintained in the repository's dependency configuration and lock files.
 
-## 4. Repository Organisation
+## 4. Repository organisation
+
+The principal repository structure is:
 
 ```text
 topicsense-nlp/
 ├── configs/
 ├── data/
+│   ├── raw/
+│   ├── interim/
+│   └── processed/
 ├── docs/
+├── models/
 ├── notebooks/
+├── results/
 ├── scripts/
 ├── src/
 │   └── topicsense/
@@ -63,110 +76,263 @@ topicsense-nlp/
 │       │   └── neural/
 │       ├── preprocessing/
 │       └── training/
-├── tests/
-├── .gitignore
-├── pyproject.toml
-├── README.md
-└── uv.lock
+└── tests/
+    └── unit/
 ```
 
-## 5. Package Responsibilities
+Generated data, experiment outputs, and model artifacts are organised separately from reusable source code. Some generated files are excluded from ordinary Git tracking, while large model weights are managed using Git LFS.
 
-### Data
+## 5. Source-code responsibilities
 
-The data functionality handles dataset acquisition, validation, document auditing, duplicate analysis and data-quality investigations.
+### 5.1 Data
 
-### Preprocessing
+The data modules support dataset loading, validation, preparation, and split management.
 
-The preprocessing functionality prepares text and supports reproducible dataset partitioning.
+The multi-domain datasets are stored under:
 
-### Features
+```text
+data/raw/multidomain/
+├── news/
+├── academic/
+└── social_media/
+```
 
-The feature functionality provides numerical text representations, including Bag-of-Words and TF-IDF.
+Each domain contains training, validation, and test partitions together with a dataset manifest.
 
-### Models
+The manifests record dataset provenance, source revisions, split information, class distributions, and file checksums.
 
-Model implementations are organised by family:
+### 5.2 Preprocessing
 
-- `classical`: classical machine-learning estimators.
-- `neural`: TextCNN and BiLSTM architectures.
-- `transformers`: transformer-related model functionality.
+The preprocessing modules provide reusable text-normalisation and token-processing functionality.
 
-### Training
+The classical and neural workflows use their configured preprocessing pipelines. The transformer workflow preserves the text representation expected by its tokenizer rather than applying the classical stemming and stopword-removal pipeline.
 
-The training functionality supports the training workflows for the different model families.
+The shared classical preprocessing implementation is located at:
 
-### Evaluation
+```text
+src/topicsense/preprocessing/text.py
+```
 
-The evaluation functionality provides classification metrics, comparative evaluation and error analysis.
+It includes English stopword removal and Snowball stemming.
 
-## 6. Research Workflow
+### 5.3 Features
 
-The project follows a sequential research workflow:
+The feature modules support the transformations required by classical machine-learning approaches, including text vectorisation and numerical feature representations.
 
-1. Dataset acquisition and exploration.
-2. Data validation and quality assessment.
-3. Preprocessing and partition preparation.
-4. Classical machine-learning experiments.
-5. Neural-network experiments.
-6. Transformer experiments.
-7. Model comparison.
-8. Classification error analysis.
+Transformer-based workflows use their respective tokenizers or sentence-embedding models.
 
-The seven numbered notebooks document this workflow.
+### 5.4 Models
 
-## 7. Data Organisation
+The model modules contain reusable model implementations and related functionality.
 
-The project separates data according to its processing stage:
+The project includes:
 
-- `data/raw/`: acquired source data.
-- `data/interim/`: intermediate processing outputs.
-- `data/processed/`: prepared datasets and split information.
+- Classical machine-learning classifiers.
+- TextCNN.
+- Bidirectional LSTM.
+- Fine-tuned DistilBERT.
+- Frozen Sentence Transformer embeddings with Logistic Regression.
 
-The processed split manifests are maintained under:
+### 5.5 Training
 
-`data/processed/20newsgroups/splits/`
+The training modules implement the experiment workflows, including progressive training, validation-based selection, final refitting, test evaluation, checkpoint handling, and result persistence.
 
-These include:
+The multi-domain neural and transformer implementations are:
 
-- `official_training_split.json`
-- `decontaminated_training_split.json`
-- `preprocessing_split_manifest.json`
+```text
+src/topicsense/training/multidomain_neural.py
+src/topicsense/training/multidomain_transformers.py
+```
 
-The official test partition remains separate from model development and selection.
+### 5.6 Evaluation
 
-## 8. Experiment Outputs
+The evaluation modules support classification metrics, classification reports, confusion matrices, and prediction outputs.
 
-Research outputs are organised under `results/`, including generated metrics, figures, tables and logs.
+The multi-domain experiments report accuracy, precision, recall, macro F1, weighted F1, and per-class performance.
 
-Outputs must be interpreted in relation to their dataset partition and experiment configuration.
+## 6. Multi-domain experiment architecture
 
-## 9. Testing and Code Quality
+### 6.1 Dataset partitions
 
-The project uses:
+Each domain has independent training, validation, and test partitions.
 
-- pytest for automated testing.
-- Ruff for linting and formatting.
-- mypy for static type checking.
+| Domain | Training | Validation | Test |
+|---|---:|---:|---:|
+| News | 96,000 | 24,000 | 7,600 |
+| Academic | 3,292 | 412 | 412 |
+| Social media | 2,858 | 352 | 1,693 |
 
-These tools support the maintainability and reliability of the reusable Python package and supporting scripts.
+The social-media dataset uses a temporal split: training and validation data originate from 2020, while the test data originates from 2021.
 
-## 10. Reproducibility
+### 6.2 Progressive experiment design
+
+Each model family is evaluated using five training fractions:
+
+- 10%
+- 25%
+- 50%
+- 75%
+- 100%
+
+The subsets are constructed deterministically and preserve the intended stratified sampling design where applicable.
+
+The multi-domain experiment comprises:
+
+- 75 classical experiments.
+- 30 neural-network experiments.
+- 30 transformer experiments.
+
+This gives 135 progressive experiments across the three domains.
+
+### 6.3 Model selection and final evaluation
+
+The architecture enforces the following execution sequence:
+
+1. Load the development partitions.
+2. Construct the progressive training subsets.
+3. Train candidate configurations.
+4. Evaluate candidates using validation data.
+5. Select the best configuration using validation macro F1.
+6. Refit the selected model using the combined training and validation data.
+7. Load the held-out test partition for final evaluation.
+8. Save metrics, predictions, reports, confusion matrices, and model artifacts.
+
+Test data is not used for vocabulary construction, preprocessing decisions, model selection, hyperparameter tuning, or early stopping.
+
+### 6.4 Classical workflow
+
+The classical workflow compares five classifier configurations per domain across the five training fractions.
+
+The selected configuration is refitted using the combined training and validation data before final test evaluation.
+
+### 6.5 Neural workflow
+
+The neural workflow evaluates TextCNN and BiLSTM across all three domains.
+
+The implementation includes deterministic progressive subsets, validation-based early stopping, final refitting, and held-out test evaluation.
+
+The main configuration and entry point are:
+
+```text
+configs/multidomain_neural.yaml
+scripts/train_multidomain_neural.py
+```
+
+### 6.6 Transformer workflow
+
+The transformer workflow evaluates:
+
+- Fine-tuned DistilBERT.
+- Frozen Sentence Transformer embeddings with Logistic Regression.
+
+DistilBERT uses validation-based model selection and final refitting. The frozen embedding workflow generates sentence representations and trains a downstream classifier.
+
+The main configuration and entry point are:
+
+```text
+configs/multidomain_transformers.yaml
+scripts/train_multidomain_transformers.py
+```
+
+## 7. Configuration and execution
+
+Experiment settings are maintained in YAML configuration files rather than being scattered throughout the training scripts.
+
+The principal multi-domain configurations are:
+
+```text
+configs/multidomain_neural.yaml
+configs/multidomain_transformers.yaml
+```
+
+The corresponding scripts provide command-line entry points for the training workflows.
+
+The original 20 Newsgroups benchmark retains its own data preparation, training, evaluation, and notebook workflow. It is documented as a separate benchmark rather than being merged into the three-domain label space.
+
+## 8. Results and artifact organisation
+
+Multi-domain results are organised by domain:
+
+```text
+results/multidomain/
+├── news/
+├── academic/
+├── social_media/
+└── baseline/
+```
+
+The domain-specific result directories contain experiment summaries, metrics, classification reports, confusion matrices, predictions, and progress information.
+
+Saved model artifacts are organised under:
+
+```text
+models/multidomain/
+```
+
+The original 20 Newsgroups results remain separate from the multi-domain experiment outputs.
+
+Large transformer model weights are tracked using Git LFS. Generated caches and other reproducible or machine-specific files are handled through the repository's ignore rules.
+
+## 9. Notebook architecture
+
+The project retains its seven-notebook sequence. Each notebook has a distinct role in the experimental workflow.
+
+| Notebook | Responsibility |
+|---|---|
+| `01_data_exploration.ipynb` | Initial dataset exploration and inspection |
+| `02_data_preprocessing.ipynb` | Preprocessing, dataset preparation, and split handling |
+| `03_classical_ml.ipynb` | Classical machine-learning experiments |
+| `04_neural_networks.ipynb` | Neural-network experiments, including the multi-domain workflow |
+| `05_transformer_experiments.ipynb` | Transformer and frozen-embedding experiments |
+| `06_model_comparison.ipynb` | Model comparison and consolidated performance analysis |
+| `07_error_analysis.ipynb` | Classification errors, confusion matrices, and per-class analysis |
+
+The original 20 Newsgroups sections are retained in the relevant notebooks. Multi-domain sections extend the existing notebook structure rather than replacing the original workflow.
+
+The notebooks consume the reusable Python modules and saved experiment outputs. They are not intended to duplicate the complete training implementations.
+
+## 10. Testing and quality assurance
+
+The project uses pytest for automated testing.
+
+Unit tests cover core functionality, including the multi-domain neural and transformer workflows.
+
+The repository also uses Ruff for linting and formatting checks and mypy for static type checking.
+
+The completed implementation passed the full test suite:
+
+- 73 tests passed.
+- Ruff checks passed across the repository.
+
+Experiment artifacts were separately audited for completeness, including progressive experiment records, final model artifacts, test prediction counts, classification reports, and confusion-matrix dimensions.
+
+## 11. Reproducibility and integrity
 
 Reproducibility is supported through:
 
-- Version-controlled dependency specifications.
-- YAML experiment configurations.
-- Documented dataset partitions.
-- Reusable Python modules.
-- Sequential research notebooks.
-- Consistent evaluation procedures.
-- Automated tests.
+- Fixed random seeds.
+- Versioned dataset source revisions.
+- Dataset manifests and SHA-256 checksums.
+- Recorded split sizes and class distributions.
+- Configuration-driven experiments.
+- Progressive experiment summaries.
+- Saved final model artifacts.
+- Automated unit tests.
+- Git version control and Git LFS for large model weights.
 
-The `uv.lock` file records resolved dependency versions.
+The repository records the experiment outputs used for the reported results. Reproducing the experiments from scratch may require substantial computational resources, particularly for transformer fine-tuning.
 
-## 11. Conclusion
+## 12. Architectural limitations
 
-TopicSense-NLP provides a modular and reproducible research implementation for supervised multi-class text classification.
+- The three multi-domain datasets have different label spaces and should be interpreted independently.
+- The social-media temporal split introduces distribution shift.
+- Academic and social-media datasets are smaller than the news dataset.
+- Neural and transformer workflows have higher computational requirements than classical models.
+- Saved model artifacts and experiment results represent the documented datasets and configurations; they do not guarantee generalisation to new domains.
+- The original 20 Newsgroups workflow and the multi-domain experiments are separate experimental tracks.
 
-Its architecture reflects the completed research scope: dataset engineering, classical machine learning, neural networks, transformer experiments, model comparison and error analysis.
+## 13. Conclusion
+
+TopicSense-NLP uses a modular, configuration-driven architecture to support supervised text classification across news, academic, and social-media domains while retaining its original 20 Newsgroups benchmark.
+
+The separation of data preparation, preprocessing, feature extraction, model training, evaluation, and notebook reporting supports maintainability and reproducibility. Progressive experimentation and validation-based model selection provide a consistent framework for comparing classical, neural, and transformer-based approaches.
