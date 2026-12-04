@@ -1,0 +1,423 @@
+{
+  "domain": "academic",
+  "status": "complete",
+  "config_fingerprint": "7552aabdc57cf94dc1701ca3e3dda71272c1ea81ff8e873276578e60e10468fe",
+  "completed_progressive_runs": 10,
+  "completed_final_refits": 2,
+  "completed_test_evaluations": 2,
+  "selected_models": {
+    "distilbert": {
+      "domain": "academic",
+      "model_type": "distilbert",
+      "training_fraction": 1.0,
+      "training_documents": 3292,
+      "validation_documents": 412,
+      "selected_epoch": 2.0,
+      "validation_accuracy": 0.7330097087378641,
+      "validation_macro_precision": 0.7316705336171564,
+      "validation_macro_recall": 0.7334470019892013,
+      "validation_macro_f1": 0.7310681125982573,
+      "validation_weighted_f1": 0.7308006200627927,
+      "fit_seconds": 2379.37057354
+    },
+    "frozen_embeddings": {
+      "domain": "academic",
+      "model_type": "frozen_embeddings",
+      "training_fraction": 0.75,
+      "training_documents": 2470,
+      "validation_documents": 412,
+      "selected_epoch": null,
+      "validation_accuracy": 0.7330097087378641,
+      "validation_macro_precision": 0.7322064447064447,
+      "validation_macro_recall": 0.733340437624325,
+      "validation_macro_f1": 0.7323071484512482,
+      "validation_weighted_f1": 0.7319956206459987,
+      "fit_seconds": 1.5723049599982915
+    }
+  },
+  "progressive_results": [
+    {
+      "domain": "academic",
+      "model_type": "distilbert",
+      "training_fraction": 0.1,
+      "training_documents": 330,
+      "validation_documents": 412,
+      "selected_epoch": 2.0,
+      "validation_accuracy": 0.529126213592233,
+      "validation_macro_precision": 0.6136153513195192,
+      "validation_macro_recall": 0.5304063654447287,
+      "validation_macro_f1": 0.5188213424739628,
+      "validation_weighted_f1": 0.5180383610706755,
+      "fit_seconds": 341.2182786569974
+    },
+    {
+      "domain": "academic",
+      "model_type": "distilbert",
+      "training_fraction": 0.25,
+      "training_documents": 826,
+      "validation_documents": 412,
+      "selected_epoch": 2.0,
+      "validation_accuracy": 0.6747572815533981,
+      "validation_macro_precision": 0.6638195743232342,
+      "validation_macro_recall": 0.6758312020460359,
+      "validation_macro_f1": 0.6508068581165904,
+      "validation_weighted_f1": 0.6501852552416802,
+      "fit_seconds": 671.3011135859997
+    },
+    {
+      "domain": "academic",
+      "model_type": "distilbert",
+      "training_fraction": 0.5,
+      "training_documents": 1648,
+      "validation_documents": 412,
+      "selected_epoch": 2.0,
+      "validation_accuracy": 0.7111650485436893,
+      "validation_macro_precision": 0.7042320192276472,
+      "validation_macro_recall": 0.7118144359192953,
+      "validation_macro_f1": 0.7025220533300303,
+      "validation_weighted_f1": 0.7020641520392303,
+      "fit_seconds": 1285.092734648002
+    },
+    {
+      "domain": "academic",
+      "model_type": "distilbert",
+      "training_fraction": 0.75,
+      "training_documents": 2470,
+      "validation_documents": 412,
+      "selected_epoch": 1.0,
+      "validation_accuracy": 0.7257281553398058,
+      "validation_macro_precision": 0.7225692331113304,
+      "validation_macro_recall": 0.726094060812731,
+      "validation_macro_f1": 0.7225579576957256,
+      "validation_weighted_f1": 0.7222677618182402,
+      "fit_seconds": 1891.2782794949999
+    },
+    {
+      "domain": "academic",
+      "model_type": "distilbert",
+      "training_fraction": 1.0,
+      "training_documents": 3292,
+      "validation_documents": 412,
+      "selected_epoch": 2.0,
+      "validation_accuracy": 0.7330097087378641,
+      "validation_macro_precision": 0.7316705336171564,
+      "validation_macro_recall": 0.7334470019892013,
+      "validation_macro_f1": 0.7310681125982573,
+      "validation_weighted_f1": 0.7308006200627927,
+      "fit_seconds": 2379.37057354
+    },
+    {
+      "domain": "academic",
+      "model_type": "frozen_embeddings",
+      "training_fraction": 0.1,
+      "training_documents": 330,
+      "validation_documents": 412,
+      "selected_epoch": null,
+      "validation_accuracy": 0.6844660194174758,
+      "validation_macro_precision": 0.6845086290650807,
+      "validation_macro_recall": 0.684995737425405,
+      "validation_macro_f1": 0.6832952291675056,
+      "validation_weighted_f1": 0.6828291189726201,
+      "fit_seconds": 0.19858156199916266
+    },
+    {
+      "domain": "academic",
+      "model_type": "frozen_embeddings",
+      "training_fraction": 0.25,
+      "training_documents": 826,
+      "validation_documents": 412,
+      "selected_epoch": null,
+      "validation_accuracy": 0.6893203883495146,
+      "validation_macro_precision": 0.6889504327056777,
+      "validation_macro_recall": 0.6897556123898835,
+      "validation_macro_f1": 0.6888463242302616,
+      "validation_weighted_f1": 0.6884179772893827,
+      "fit_seconds": 0.9334154640018824
+    },
+    {
+      "domain": "academic",
+      "model_type": "frozen_embeddings",
+      "training_fraction": 0.5,
+      "training_documents": 1648,
+      "validation_documents": 412,
+      "selected_epoch": null,
+      "validation_accuracy": 0.7038834951456311,
+      "validation_macro_precision": 0.7031631232529141,
+      "validation_macro_recall": 0.7042483660130717,
+      "validation_macro_f1": 0.7032819553290165,
+      "validation_weighted_f1": 0.7028963796999503,
+      "fit_seconds": 1.1241514659996028
+    },
+    {
+      "domain": "academic",
+      "model_type": "frozen_embeddings",
+      "training_fraction": 0.75,
+      "training_documents": 2470,
+      "validation_documents": 412,
+      "selected_epoch": null,
+      "validation_accuracy": 0.7330097087378641,
+      "validation_macro_precision": 0.7322064447064447,
+      "validation_macro_recall": 0.733340437624325,
+      "validation_macro_f1": 0.7323071484512482,
+      "validation_weighted_f1": 0.7319956206459987,
+      "fit_seconds": 1.5723049599982915
+    },
+    {
+      "domain": "academic",
+      "model_type": "frozen_embeddings",
+      "training_fraction": 1.0,
+      "training_documents": 3292,
+      "validation_documents": 412,
+      "selected_epoch": null,
+      "validation_accuracy": 0.7257281553398058,
+      "validation_macro_precision": 0.7243019625239248,
+      "validation_macro_recall": 0.726058539357772,
+      "validation_macro_f1": 0.72442321720662,
+      "validation_weighted_f1": 0.7240969881201584,
+      "fit_seconds": 2.2023966659980942
+    }
+  ],
+  "final_test_results": [
+    {
+      "domain": "academic",
+      "model_type": "distilbert",
+      "test_documents": 412,
+      "class_labels": [
+        "ai_general",
+        "cl_nlp",
+        "cv_vision",
+        "ir_retrieval",
+        "lg_ml",
+        "stat_ml"
+      ],
+      "test_metrics": {
+        "accuracy": 0.7135922330097088,
+        "macro_precision": 0.7118857303925498,
+        "macro_recall": 0.7133063370275647,
+        "macro_f1": 0.7081828984805186,
+        "weighted_f1": 0.7084983859087595,
+        "per_class": {
+          "ai_general": {
+            "precision": 0.5945945945945946,
+            "recall": 0.6470588235294118,
+            "f1_score": 0.6197183098591549,
+            "support": 68
+          },
+          "cl_nlp": {
+            "precision": 0.6716417910447762,
+            "recall": 0.6617647058823529,
+            "f1_score": 0.6666666666666666,
+            "support": 68
+          },
+          "cv_vision": {
+            "precision": 0.8125,
+            "recall": 0.7536231884057971,
+            "f1_score": 0.7819548872180451,
+            "support": 69
+          },
+          "ir_retrieval": {
+            "precision": 0.8714285714285714,
+            "recall": 0.8840579710144928,
+            "f1_score": 0.8776978417266187,
+            "support": 69
+          },
+          "lg_ml": {
+            "precision": 0.62,
+            "recall": 0.4492753623188406,
+            "f1_score": 0.5210084033613446,
+            "support": 69
+          },
+          "stat_ml": {
+            "precision": 0.7011494252873564,
+            "recall": 0.8840579710144928,
+            "f1_score": 0.782051282051282,
+            "support": 69
+          }
+        },
+        "confusion_matrix": [
+          [
+            44,
+            10,
+            5,
+            0,
+            6,
+            3
+          ],
+          [
+            11,
+            45,
+            2,
+            7,
+            3,
+            0
+          ],
+          [
+            5,
+            3,
+            52,
+            0,
+            4,
+            5
+          ],
+          [
+            3,
+            2,
+            2,
+            61,
+            1,
+            0
+          ],
+          [
+            10,
+            6,
+            2,
+            2,
+            31,
+            18
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            5,
+            61
+          ]
+        ],
+        "class_labels": [
+          "ai_general",
+          "cl_nlp",
+          "cv_vision",
+          "ir_retrieval",
+          "lg_ml",
+          "stat_ml"
+        ]
+      },
+      "test_evaluated_once_after_selection_and_final_refit": true,
+      "selected_training_fraction": 1.0,
+      "selected_epoch": 2.0,
+      "validation_macro_f1": 0.7310681125982573,
+      "model_artifact": "models/multidomain/academic/transformers/distilbert"
+    },
+    {
+      "domain": "academic",
+      "model_type": "frozen_embeddings",
+      "test_documents": 412,
+      "class_labels": [
+        "ai_general",
+        "cl_nlp",
+        "cv_vision",
+        "ir_retrieval",
+        "lg_ml",
+        "stat_ml"
+      ],
+      "test_metrics": {
+        "accuracy": 0.7305825242718447,
+        "macro_precision": 0.7288442103200218,
+        "macro_recall": 0.7303566354077863,
+        "macro_f1": 0.7291377325496381,
+        "weighted_f1": 0.7294081650790518,
+        "per_class": {
+          "ai_general": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6470588235294118,
+            "f1_score": 0.6567164179104478,
+            "support": 68
+          },
+          "cl_nlp": {
+            "precision": 0.6621621621621622,
+            "recall": 0.7205882352941176,
+            "f1_score": 0.6901408450704225,
+            "support": 68
+          },
+          "cv_vision": {
+            "precision": 0.7971014492753623,
+            "recall": 0.7971014492753623,
+            "f1_score": 0.7971014492753623,
+            "support": 69
+          },
+          "ir_retrieval": {
+            "precision": 0.8309859154929577,
+            "recall": 0.855072463768116,
+            "f1_score": 0.8428571428571429,
+            "support": 69
+          },
+          "lg_ml": {
+            "precision": 0.6190476190476191,
+            "recall": 0.5652173913043478,
+            "f1_score": 0.5909090909090909,
+            "support": 69
+          },
+          "stat_ml": {
+            "precision": 0.7971014492753623,
+            "recall": 0.7971014492753623,
+            "f1_score": 0.7971014492753623,
+            "support": 69
+          }
+        },
+        "confusion_matrix": [
+          [
+            44,
+            11,
+            5,
+            0,
+            6,
+            2
+          ],
+          [
+            11,
+            49,
+            2,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            3,
+            55,
+            1,
+            6,
+            1
+          ],
+          [
+            2,
+            4,
+            4,
+            59,
+            0,
+            0
+          ],
+          [
+            6,
+            6,
+            2,
+            5,
+            39,
+            11
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            11,
+            55
+          ]
+        ],
+        "class_labels": [
+          "ai_general",
+          "cl_nlp",
+          "cv_vision",
+          "ir_retrieval",
+          "lg_ml",
+          "stat_ml"
+        ]
+      },
+      "test_evaluated_once_after_selection_and_final_refit": true,
+      "selected_training_fraction": 0.75,
+      "validation_macro_f1": 0.7323071484512482,
+      "model_artifact": "models/multidomain/academic/transformers/frozen_embeddings"
+    }
+  ]
+}

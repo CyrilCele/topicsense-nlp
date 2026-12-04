@@ -1,0 +1,7 @@
+actual/predicted,ai_general,cl_nlp,cv_vision,ir_retrieval,lg_ml,stat_ml
+ai_general,43,14,7,0,2,2
+cl_nlp,18,39,2,4,5,0
+cv_vision,5,3,50,1,9,1
+ir_retrieval,2,4,3,59,1,0
+lg_ml,12,10,6,3,28,10
+stat_ml,3,2,7,0,18,39

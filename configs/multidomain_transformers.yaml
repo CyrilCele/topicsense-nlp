@@ -1,0 +1,53 @@
+project:
+  name: topicsense-nlp
+  random_seed: 42
+
+data:
+  root: data/raw/multidomain
+  domains:
+    - news
+    - academic
+    - social_media
+
+preprocessing:
+  representation: full_message
+  lowercase: true
+  remove_stopwords: false
+  stemming: false
+
+progressive:
+  fractions: [0.10, 0.25, 0.50, 0.75, 1.00]
+  selection_metric: macro_f1
+  resume_completed: true
+
+distilbert:
+  enabled: true
+  model_name: distilbert-base-uncased
+  max_sequence_length: 128
+  batch_size: 4
+  eval_batch_size: 8
+  gradient_accumulation_steps: 2
+  epochs: 2
+  learning_rate: 0.00002
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  patience: 1
+  max_grad_norm: 1.0
+  num_workers: 0
+  save_model: true
+
+frozen_embeddings:
+  enabled: true
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  batch_size: 32
+  normalize_embeddings: false
+  classifier:
+    C: 1.0
+    max_iter: 2000
+    class_weight: null
+  save_model: true
+  cache_development_embeddings: true
+
+outputs:
+  results_root: results/multidomain
+  models_root: models/multidomain

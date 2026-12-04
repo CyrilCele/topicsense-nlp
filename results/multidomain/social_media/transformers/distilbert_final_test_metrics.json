@@ -1,0 +1,121 @@
+{
+  "domain": "social_media",
+  "model_type": "distilbert",
+  "test_documents": 1693,
+  "class_labels": [
+    "arts_&_culture",
+    "business_&_entrepreneurs",
+    "daily_life",
+    "pop_culture",
+    "science_&_technology",
+    "sports_&_gaming"
+  ],
+  "test_metrics": {
+    "accuracy": 0.8458357944477259,
+    "macro_precision": 0.6264449153973731,
+    "macro_recall": 0.6390857223215852,
+    "macro_f1": 0.6285631498627601,
+    "weighted_f1": 0.8372216172003495,
+    "per_class": {
+      "arts_&_culture": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 48
+      },
+      "business_&_entrepreneurs": {
+        "precision": 0.6933333333333334,
+        "recall": 0.6666666666666666,
+        "f1_score": 0.6797385620915033,
+        "support": 78
+      },
+      "daily_life": {
+        "precision": 0.5476190476190477,
+        "recall": 0.7752808988764045,
+        "f1_score": 0.641860465116279,
+        "support": 178
+      },
+      "pop_culture": {
+        "precision": 0.9004524886877828,
+        "recall": 0.8897168405365127,
+        "f1_score": 0.8950524737631185,
+        "support": 671
+      },
+      "science_&_technology": {
+        "precision": 0.6712328767123288,
+        "recall": 0.5568181818181818,
+        "f1_score": 0.6086956521739131,
+        "support": 88
+      },
+      "sports_&_gaming": {
+        "precision": 0.946031746031746,
+        "recall": 0.946031746031746,
+        "f1_score": 0.946031746031746,
+        "support": 630
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        4,
+        28,
+        12,
+        4,
+        0
+      ],
+      [
+        0,
+        52,
+        10,
+        5,
+        7,
+        4
+      ],
+      [
+        0,
+        3,
+        138,
+        25,
+        4,
+        8
+      ],
+      [
+        0,
+        2,
+        47,
+        597,
+        4,
+        21
+      ],
+      [
+        0,
+        13,
+        18,
+        7,
+        49,
+        1
+      ],
+      [
+        0,
+        1,
+        11,
+        17,
+        5,
+        596
+      ]
+    ],
+    "class_labels": [
+      "arts_&_culture",
+      "business_&_entrepreneurs",
+      "daily_life",
+      "pop_culture",
+      "science_&_technology",
+      "sports_&_gaming"
+    ]
+  },
+  "test_evaluated_once_after_selection_and_final_refit": true,
+  "selected_training_fraction": 1.0,
+  "selected_epoch": 2.0,
+  "validation_macro_f1": 0.5842131090760322,
+  "model_artifact": "models/multidomain/social_media/transformers/distilbert"
+}

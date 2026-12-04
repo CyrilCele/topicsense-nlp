@@ -1,0 +1,294 @@
+{
+  "domain": "social_media",
+  "training_documents": 2858,
+  "validation_documents": 352,
+  "test_documents": 1693,
+  "class_labels": [
+    "arts_&_culture",
+    "business_&_entrepreneurs",
+    "daily_life",
+    "pop_culture",
+    "science_&_technology",
+    "sports_&_gaming"
+  ],
+  "progressive_fractions": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selected_models": {
+    "distilbert": {
+      "domain": "social_media",
+      "model_type": "distilbert",
+      "training_fraction": 1.0,
+      "training_documents": 2858,
+      "validation_documents": 352,
+      "selected_epoch": 2.0,
+      "validation_accuracy": 0.8409090909090909,
+      "validation_macro_precision": 0.6426672421634338,
+      "validation_macro_recall": 0.5982296656445264,
+      "validation_macro_f1": 0.5842131090760322,
+      "validation_weighted_f1": 0.8273924965289118,
+      "fit_seconds": 1419.2522660469986
+    },
+    "frozen_embeddings": {
+      "domain": "social_media",
+      "model_type": "frozen_embeddings",
+      "training_fraction": 1.0,
+      "training_documents": 2858,
+      "validation_documents": 352,
+      "selected_epoch": null,
+      "validation_accuracy": 0.8295454545454546,
+      "validation_macro_precision": 0.6932185511190486,
+      "validation_macro_recall": 0.6145823703873239,
+      "validation_macro_f1": 0.6417548272538249,
+      "validation_weighted_f1": 0.8234674995147837,
+      "fit_seconds": 4.521198025999183
+    }
+  },
+  "final_test_results": [
+    {
+      "domain": "social_media",
+      "model_type": "distilbert",
+      "test_documents": 1693,
+      "class_labels": [
+        "arts_&_culture",
+        "business_&_entrepreneurs",
+        "daily_life",
+        "pop_culture",
+        "science_&_technology",
+        "sports_&_gaming"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8458357944477259,
+        "macro_precision": 0.6264449153973731,
+        "macro_recall": 0.6390857223215852,
+        "macro_f1": 0.6285631498627601,
+        "weighted_f1": 0.8372216172003495,
+        "per_class": {
+          "arts_&_culture": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 48
+          },
+          "business_&_entrepreneurs": {
+            "precision": 0.6933333333333334,
+            "recall": 0.6666666666666666,
+            "f1_score": 0.6797385620915033,
+            "support": 78
+          },
+          "daily_life": {
+            "precision": 0.5476190476190477,
+            "recall": 0.7752808988764045,
+            "f1_score": 0.641860465116279,
+            "support": 178
+          },
+          "pop_culture": {
+            "precision": 0.9004524886877828,
+            "recall": 0.8897168405365127,
+            "f1_score": 0.8950524737631185,
+            "support": 671
+          },
+          "science_&_technology": {
+            "precision": 0.6712328767123288,
+            "recall": 0.5568181818181818,
+            "f1_score": 0.6086956521739131,
+            "support": 88
+          },
+          "sports_&_gaming": {
+            "precision": 0.946031746031746,
+            "recall": 0.946031746031746,
+            "f1_score": 0.946031746031746,
+            "support": 630
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            4,
+            28,
+            12,
+            4,
+            0
+          ],
+          [
+            0,
+            52,
+            10,
+            5,
+            7,
+            4
+          ],
+          [
+            0,
+            3,
+            138,
+            25,
+            4,
+            8
+          ],
+          [
+            0,
+            2,
+            47,
+            597,
+            4,
+            21
+          ],
+          [
+            0,
+            13,
+            18,
+            7,
+            49,
+            1
+          ],
+          [
+            0,
+            1,
+            11,
+            17,
+            5,
+            596
+          ]
+        ],
+        "class_labels": [
+          "arts_&_culture",
+          "business_&_entrepreneurs",
+          "daily_life",
+          "pop_culture",
+          "science_&_technology",
+          "sports_&_gaming"
+        ]
+      },
+      "test_evaluated_once_after_selection_and_final_refit": true,
+      "selected_training_fraction": 1.0,
+      "selected_epoch": 2.0,
+      "validation_macro_f1": 0.5842131090760322,
+      "model_artifact": "models/multidomain/social_media/transformers/distilbert"
+    },
+    {
+      "domain": "social_media",
+      "model_type": "frozen_embeddings",
+      "test_documents": 1693,
+      "class_labels": [
+        "arts_&_culture",
+        "business_&_entrepreneurs",
+        "daily_life",
+        "pop_culture",
+        "science_&_technology",
+        "sports_&_gaming"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8257531010041347,
+        "macro_precision": 0.7974547112355461,
+        "macro_recall": 0.6123508206845378,
+        "macro_f1": 0.6260607597125194,
+        "weighted_f1": 0.8175621239369405,
+        "per_class": {
+          "arts_&_culture": {
+            "precision": 1.0,
+            "recall": 0.0625,
+            "f1_score": 0.11764705882352941,
+            "support": 48
+          },
+          "business_&_entrepreneurs": {
+            "precision": 0.7352941176470589,
+            "recall": 0.6410256410256411,
+            "f1_score": 0.684931506849315,
+            "support": 78
+          },
+          "daily_life": {
+            "precision": 0.5120967741935484,
+            "recall": 0.7134831460674157,
+            "f1_score": 0.596244131455399,
+            "support": 178
+          },
+          "pop_culture": {
+            "precision": 0.8556998556998557,
+            "recall": 0.8837555886736215,
+            "f1_score": 0.8695014662756598,
+            "support": 671
+          },
+          "science_&_technology": {
+            "precision": 0.75,
+            "recall": 0.4431818181818182,
+            "f1_score": 0.5571428571428572,
+            "support": 88
+          },
+          "sports_&_gaming": {
+            "precision": 0.931637519872814,
+            "recall": 0.9301587301587302,
+            "f1_score": 0.9308975377283558,
+            "support": 630
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            3,
+            28,
+            13,
+            0,
+            1
+          ],
+          [
+            0,
+            50,
+            9,
+            9,
+            4,
+            6
+          ],
+          [
+            0,
+            3,
+            127,
+            35,
+            5,
+            8
+          ],
+          [
+            0,
+            2,
+            49,
+            593,
+            3,
+            24
+          ],
+          [
+            0,
+            9,
+            23,
+            13,
+            39,
+            4
+          ],
+          [
+            0,
+            1,
+            12,
+            30,
+            1,
+            586
+          ]
+        ],
+        "class_labels": [
+          "arts_&_culture",
+          "business_&_entrepreneurs",
+          "daily_life",
+          "pop_culture",
+          "science_&_technology",
+          "sports_&_gaming"
+        ]
+      },
+      "test_evaluated_once_after_selection_and_final_refit": true,
+      "selected_training_fraction": 1.0,
+      "validation_macro_f1": 0.6417548272538249,
+      "model_artifact": "models/multidomain/social_media/transformers/frozen_embeddings"
+    }
+  ]
+}

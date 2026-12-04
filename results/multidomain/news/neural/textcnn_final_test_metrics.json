@@ -1,0 +1,91 @@
+{
+  "domain": "news",
+  "architecture": "textcnn",
+  "selected_training_fraction": 1.0,
+  "selected_training_documents": 96000,
+  "selected_epoch": 6,
+  "validation_macro_f1": 0.9114458330482222,
+  "validation_accuracy": 0.9114583333333334,
+  "development_documents": 120000,
+  "test_documents": 7600,
+  "class_labels": [
+    "Business",
+    "Sci/Tech",
+    "Sports",
+    "World"
+  ],
+  "test_metrics": {
+    "accuracy": 0.9097368421052632,
+    "macro_precision": 0.9103840112441722,
+    "macro_recall": 0.9097368421052632,
+    "macro_f1": 0.9095875603895436,
+    "weighted_f1": 0.9095875603895436,
+    "per_class": {
+      "Business": {
+        "precision": 0.8532799198798198,
+        "recall": 0.8968421052631579,
+        "f1_score": 0.8745188606620478,
+        "support": 1900
+      },
+      "Sci/Tech": {
+        "precision": 0.908236594803759,
+        "recall": 0.8647368421052631,
+        "f1_score": 0.8859530870854678,
+        "support": 1900
+      },
+      "Sports": {
+        "precision": 0.9438259109311741,
+        "recall": 0.9815789473684211,
+        "f1_score": 0.9623323013415893,
+        "support": 1900
+      },
+      "World": {
+        "precision": 0.9361936193619362,
+        "recall": 0.8957894736842106,
+        "f1_score": 0.9155459924690694,
+        "support": 1900
+      }
+    },
+    "confusion_matrix": [
+      [
+        1704,
+        119,
+        23,
+        54
+      ],
+      [
+        187,
+        1643,
+        21,
+        49
+      ],
+      [
+        18,
+        4,
+        1865,
+        13
+      ],
+      [
+        88,
+        43,
+        67,
+        1702
+      ]
+    ],
+    "class_labels": [
+      "Business",
+      "Sci/Tech",
+      "Sports",
+      "World"
+    ]
+  },
+  "test_prediction_seconds": 2.524587653002527,
+  "model_artifact": "models/multidomain/news/neural/textcnn.pt",
+  "preprocessing": {
+    "representation": "full_message",
+    "lowercase": true,
+    "remove_stopwords": true,
+    "stemming": true
+  },
+  "test_evaluated_once_after_selection": true
+}

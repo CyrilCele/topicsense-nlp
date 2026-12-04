@@ -1,0 +1,20 @@
+{
+  "model_type": "frozen_embeddings",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_model_is_frozen": true,
+  "encoder_artifact_included": false,
+  "class_labels": [
+    "arts_&_culture",
+    "business_&_entrepreneurs",
+    "daily_life",
+    "pop_culture",
+    "science_&_technology",
+    "sports_&_gaming"
+  ],
+  "classifier_parameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "class_weight": null
+  },
+  "random_seed": 42
+}

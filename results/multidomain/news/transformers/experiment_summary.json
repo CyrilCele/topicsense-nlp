@@ -1,0 +1,212 @@
+{
+  "domain": "news",
+  "training_documents": 96000,
+  "validation_documents": 24000,
+  "test_documents": 7600,
+  "class_labels": [
+    "Business",
+    "Sci/Tech",
+    "Sports",
+    "World"
+  ],
+  "progressive_fractions": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selected_models": {
+    "distilbert": {
+      "domain": "news",
+      "model_type": "distilbert",
+      "training_fraction": 1.0,
+      "training_documents": 96000,
+      "validation_documents": 24000,
+      "selected_epoch": 2.0,
+      "validation_accuracy": 0.945375,
+      "validation_macro_precision": 0.945578413392211,
+      "validation_macro_recall": 0.945375,
+      "validation_macro_f1": 0.945384178076258,
+      "validation_weighted_f1": 0.9453841780762581,
+      "fit_seconds": 49415.97724373703
+    },
+    "frozen_embeddings": {
+      "domain": "news",
+      "model_type": "frozen_embeddings",
+      "training_fraction": 1.0,
+      "training_documents": 96000,
+      "validation_documents": 24000,
+      "selected_epoch": null,
+      "validation_accuracy": 0.8992916666666667,
+      "validation_macro_precision": 0.899209195295135,
+      "validation_macro_recall": 0.8992916666666666,
+      "validation_macro_f1": 0.8991913421144039,
+      "validation_weighted_f1": 0.8991913421144039,
+      "fit_seconds": 14.476819152012467
+    }
+  },
+  "final_test_results": [
+    {
+      "domain": "news",
+      "model_type": "distilbert",
+      "test_documents": 7600,
+      "class_labels": [
+        "Business",
+        "Sci/Tech",
+        "Sports",
+        "World"
+      ],
+      "test_metrics": {
+        "accuracy": 0.9476315789473684,
+        "macro_precision": 0.9478573955820149,
+        "macro_recall": 0.9476315789473684,
+        "macro_f1": 0.9476699286896021,
+        "weighted_f1": 0.9476699286896021,
+        "per_class": {
+          "Business": {
+            "precision": 0.9288389513108615,
+            "recall": 0.9136842105263158,
+            "f1_score": 0.9211992570973733,
+            "support": 1900
+          },
+          "Sci/Tech": {
+            "precision": 0.9109518935516888,
+            "recall": 0.9368421052631579,
+            "f1_score": 0.9237156201349248,
+            "support": 1900
+          },
+          "Sports": {
+            "precision": 0.9858267716535433,
+            "recall": 0.988421052631579,
+            "f1_score": 0.9871222076215506,
+            "support": 1900
+          },
+          "World": {
+            "precision": 0.9658119658119658,
+            "recall": 0.9515789473684211,
+            "f1_score": 0.95864262990456,
+            "support": 1900
+          }
+        },
+        "confusion_matrix": [
+          [
+            1736,
+            129,
+            7,
+            28
+          ],
+          [
+            85,
+            1780,
+            8,
+            27
+          ],
+          [
+            8,
+            5,
+            1878,
+            9
+          ],
+          [
+            40,
+            40,
+            12,
+            1808
+          ]
+        ],
+        "class_labels": [
+          "Business",
+          "Sci/Tech",
+          "Sports",
+          "World"
+        ]
+      },
+      "test_evaluated_once_after_selection_and_final_refit": true,
+      "selected_training_fraction": 1.0,
+      "selected_epoch": 2.0,
+      "validation_macro_f1": 0.945384178076258,
+      "model_artifact": "models/multidomain/news/transformers/distilbert"
+    },
+    {
+      "domain": "news",
+      "model_type": "frozen_embeddings",
+      "test_documents": 7600,
+      "class_labels": [
+        "Business",
+        "Sci/Tech",
+        "Sports",
+        "World"
+      ],
+      "test_metrics": {
+        "accuracy": 0.8963157894736842,
+        "macro_precision": 0.8961801657929045,
+        "macro_recall": 0.8963157894736842,
+        "macro_f1": 0.8962200783714187,
+        "weighted_f1": 0.8962200783714187,
+        "per_class": {
+          "Business": {
+            "precision": 0.8513867085295657,
+            "recall": 0.8563157894736843,
+            "f1_score": 0.8538441353975335,
+            "support": 1900
+          },
+          "Sci/Tech": {
+            "precision": 0.8679344955097729,
+            "recall": 0.8647368421052631,
+            "f1_score": 0.8663327181650409,
+            "support": 1900
+          },
+          "Sports": {
+            "precision": 0.9589823468328141,
+            "recall": 0.9721052631578947,
+            "f1_score": 0.9654992158912703,
+            "support": 1900
+          },
+          "World": {
+            "precision": 0.9064171122994652,
+            "recall": 0.8921052631578947,
+            "f1_score": 0.8992042440318302,
+            "support": 1900
+          }
+        },
+        "confusion_matrix": [
+          [
+            1627,
+            185,
+            10,
+            78
+          ],
+          [
+            173,
+            1643,
+            19,
+            65
+          ],
+          [
+            13,
+            8,
+            1847,
+            32
+          ],
+          [
+            98,
+            57,
+            50,
+            1695
+          ]
+        ],
+        "class_labels": [
+          "Business",
+          "Sci/Tech",
+          "Sports",
+          "World"
+        ]
+      },
+      "test_evaluated_once_after_selection_and_final_refit": true,
+      "selected_training_fraction": 1.0,
+      "validation_macro_f1": 0.8991913421144039,
+      "model_artifact": "models/multidomain/news/transformers/frozen_embeddings"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "domain": "academic",
+  "model_type": "frozen_embeddings",
+  "test_documents": 412,
+  "class_labels": [
+    "ai_general",
+    "cl_nlp",
+    "cv_vision",
+    "ir_retrieval",
+    "lg_ml",
+    "stat_ml"
+  ],
+  "test_metrics": {
+    "accuracy": 0.7305825242718447,
+    "macro_precision": 0.7288442103200218,
+    "macro_recall": 0.7303566354077863,
+    "macro_f1": 0.7291377325496381,
+    "weighted_f1": 0.7294081650790518,
+    "per_class": {
+      "ai_general": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6470588235294118,
+        "f1_score": 0.6567164179104478,
+        "support": 68
+      },
+      "cl_nlp": {
+        "precision": 0.6621621621621622,
+        "recall": 0.7205882352941176,
+        "f1_score": 0.6901408450704225,
+        "support": 68
+      },
+      "cv_vision": {
+        "precision": 0.7971014492753623,
+        "recall": 0.7971014492753623,
+        "f1_score": 0.7971014492753623,
+        "support": 69
+      },
+      "ir_retrieval": {
+        "precision": 0.8309859154929577,
+        "recall": 0.855072463768116,
+        "f1_score": 0.8428571428571429,
+        "support": 69
+      },
+      "lg_ml": {
+        "precision": 0.6190476190476191,
+        "recall": 0.5652173913043478,
+        "f1_score": 0.5909090909090909,
+        "support": 69
+      },
+      "stat_ml": {
+        "precision": 0.7971014492753623,
+        "recall": 0.7971014492753623,
+        "f1_score": 0.7971014492753623,
+        "support": 69
+      }
+    },
+    "confusion_matrix": [
+      [
+        44,
+        11,
+        5,
+        0,
+        6,
+        2
+      ],
+      [
+        11,
+        49,
+        2,
+        5,
+        1,
+        0
+      ],
+      [
+        3,
+        3,
+        55,
+        1,
+        6,
+        1
+      ],
+      [
+        2,
+        4,
+        4,
+        59,
+        0,
+        0
+      ],
+      [
+        6,
+        6,
+        2,
+        5,
+        39,
+        11
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        11,
+        55
+      ]
+    ],
+    "class_labels": [
+      "ai_general",
+      "cl_nlp",
+      "cv_vision",
+      "ir_retrieval",
+      "lg_ml",
+      "stat_ml"
+    ]
+  },
+  "test_evaluated_once_after_selection_and_final_refit": true,
+  "selected_training_fraction": 0.75,
+  "validation_macro_f1": 0.7323071484512482,
+  "model_artifact": "models/multidomain/academic/transformers/frozen_embeddings"
+}

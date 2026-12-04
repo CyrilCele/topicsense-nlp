@@ -1,0 +1,120 @@
+{
+  "domain": "social_media",
+  "model_type": "frozen_embeddings",
+  "test_documents": 1693,
+  "class_labels": [
+    "arts_&_culture",
+    "business_&_entrepreneurs",
+    "daily_life",
+    "pop_culture",
+    "science_&_technology",
+    "sports_&_gaming"
+  ],
+  "test_metrics": {
+    "accuracy": 0.8257531010041347,
+    "macro_precision": 0.7974547112355461,
+    "macro_recall": 0.6123508206845378,
+    "macro_f1": 0.6260607597125194,
+    "weighted_f1": 0.8175621239369405,
+    "per_class": {
+      "arts_&_culture": {
+        "precision": 1.0,
+        "recall": 0.0625,
+        "f1_score": 0.11764705882352941,
+        "support": 48
+      },
+      "business_&_entrepreneurs": {
+        "precision": 0.7352941176470589,
+        "recall": 0.6410256410256411,
+        "f1_score": 0.684931506849315,
+        "support": 78
+      },
+      "daily_life": {
+        "precision": 0.5120967741935484,
+        "recall": 0.7134831460674157,
+        "f1_score": 0.596244131455399,
+        "support": 178
+      },
+      "pop_culture": {
+        "precision": 0.8556998556998557,
+        "recall": 0.8837555886736215,
+        "f1_score": 0.8695014662756598,
+        "support": 671
+      },
+      "science_&_technology": {
+        "precision": 0.75,
+        "recall": 0.4431818181818182,
+        "f1_score": 0.5571428571428572,
+        "support": 88
+      },
+      "sports_&_gaming": {
+        "precision": 0.931637519872814,
+        "recall": 0.9301587301587302,
+        "f1_score": 0.9308975377283558,
+        "support": 630
+      }
+    },
+    "confusion_matrix": [
+      [
+        3,
+        3,
+        28,
+        13,
+        0,
+        1
+      ],
+      [
+        0,
+        50,
+        9,
+        9,
+        4,
+        6
+      ],
+      [
+        0,
+        3,
+        127,
+        35,
+        5,
+        8
+      ],
+      [
+        0,
+        2,
+        49,
+        593,
+        3,
+        24
+      ],
+      [
+        0,
+        9,
+        23,
+        13,
+        39,
+        4
+      ],
+      [
+        0,
+        1,
+        12,
+        30,
+        1,
+        586
+      ]
+    ],
+    "class_labels": [
+      "arts_&_culture",
+      "business_&_entrepreneurs",
+      "daily_life",
+      "pop_culture",
+      "science_&_technology",
+      "sports_&_gaming"
+    ]
+  },
+  "test_evaluated_once_after_selection_and_final_refit": true,
+  "selected_training_fraction": 1.0,
+  "validation_macro_f1": 0.6417548272538249,
+  "model_artifact": "models/multidomain/social_media/transformers/frozen_embeddings"
+}

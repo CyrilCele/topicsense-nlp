@@ -53,3 +53,5 @@ Thumbs.db
 # IDE settings
 .idea/
 .vscode/
+# Downloaded 20 Newsgroups cache
+data/raw/20newsgroups/cache/

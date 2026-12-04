@@ -1,0 +1,51 @@
+{
+  "arts_&_culture": {
+    "precision": 1.0,
+    "recall": 0.0625,
+    "f1-score": 0.11764705882352941,
+    "support": 48.0
+  },
+  "business_&_entrepreneurs": {
+    "precision": 0.7352941176470589,
+    "recall": 0.6410256410256411,
+    "f1-score": 0.684931506849315,
+    "support": 78.0
+  },
+  "daily_life": {
+    "precision": 0.5120967741935484,
+    "recall": 0.7134831460674157,
+    "f1-score": 0.596244131455399,
+    "support": 178.0
+  },
+  "pop_culture": {
+    "precision": 0.8556998556998557,
+    "recall": 0.8837555886736215,
+    "f1-score": 0.8695014662756598,
+    "support": 671.0
+  },
+  "science_&_technology": {
+    "precision": 0.75,
+    "recall": 0.4431818181818182,
+    "f1-score": 0.5571428571428572,
+    "support": 88.0
+  },
+  "sports_&_gaming": {
+    "precision": 0.931637519872814,
+    "recall": 0.9301587301587302,
+    "f1-score": 0.9308975377283558,
+    "support": 630.0
+  },
+  "accuracy": 0.8257531010041347,
+  "macro avg": {
+    "precision": 0.7974547112355461,
+    "recall": 0.6123508206845378,
+    "f1-score": 0.6260607597125194,
+    "support": 1693.0
+  },
+  "weighted avg": {
+    "precision": 0.840881516643472,
+    "recall": 0.8257531010041347,
+    "f1-score": 0.8175621239369405,
+    "support": 1693.0
+  }
+}

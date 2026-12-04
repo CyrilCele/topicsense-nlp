@@ -1,0 +1,131 @@
+{
+  "domain": "social_media",
+  "architecture": "textcnn",
+  "selected_training_fraction": 0.75,
+  "selected_training_documents": 2146,
+  "selected_epoch": 13,
+  "validation_macro_f1": 0.4711768905668688,
+  "validation_accuracy": 0.6931818181818182,
+  "development_documents": 3210,
+  "test_documents": 1693,
+  "class_labels": [
+    "arts_&_culture",
+    "business_&_entrepreneurs",
+    "daily_life",
+    "pop_culture",
+    "science_&_technology",
+    "sports_&_gaming"
+  ],
+  "test_metrics": {
+    "accuracy": 0.6686355581807443,
+    "macro_precision": 0.4541783530035171,
+    "macro_recall": 0.3938388868555566,
+    "macro_f1": 0.3923349462441545,
+    "weighted_f1": 0.6489415580744636,
+    "per_class": {
+      "arts_&_culture": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 48
+      },
+      "business_&_entrepreneurs": {
+        "precision": 0.48148148148148145,
+        "recall": 0.16666666666666666,
+        "f1_score": 0.24761904761904763,
+        "support": 78
+      },
+      "daily_life": {
+        "precision": 0.34545454545454546,
+        "recall": 0.5337078651685393,
+        "f1_score": 0.4194260485651214,
+        "support": 178
+      },
+      "pop_culture": {
+        "precision": 0.7154582763337893,
+        "recall": 0.7794336810730254,
+        "f1_score": 0.746077032810271,
+        "support": 671
+      },
+      "science_&_technology": {
+        "precision": 0.4090909090909091,
+        "recall": 0.10227272727272728,
+        "f1_score": 0.16363636363636364,
+        "support": 88
+      },
+      "sports_&_gaming": {
+        "precision": 0.7735849056603774,
+        "recall": 0.780952380952381,
+        "f1_score": 0.7772511848341233,
+        "support": 630
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        3,
+        18,
+        17,
+        1,
+        9
+      ],
+      [
+        0,
+        13,
+        19,
+        19,
+        1,
+        26
+      ],
+      [
+        0,
+        2,
+        95,
+        58,
+        3,
+        20
+      ],
+      [
+        1,
+        3,
+        70,
+        523,
+        4,
+        70
+      ],
+      [
+        1,
+        2,
+        23,
+        34,
+        9,
+        19
+      ],
+      [
+        0,
+        4,
+        50,
+        80,
+        4,
+        492
+      ]
+    ],
+    "class_labels": [
+      "arts_&_culture",
+      "business_&_entrepreneurs",
+      "daily_life",
+      "pop_culture",
+      "science_&_technology",
+      "sports_&_gaming"
+    ]
+  },
+  "test_prediction_seconds": 0.8608689549982955,
+  "model_artifact": "models/multidomain/social_media/neural/textcnn.pt",
+  "preprocessing": {
+    "representation": "full_message",
+    "lowercase": true,
+    "remove_stopwords": true,
+    "stemming": true
+  },
+  "test_evaluated_once_after_selection": true
+}
